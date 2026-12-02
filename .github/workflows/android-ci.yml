@@ -24,5 +24,9 @@ jobs:
         run: chmod +x ./gradlew
       - name: Build debug APK
         run: ./gradlew --no-daemon assembleDebug
+      - name: Verify configured service endpoints
+        run: |
+          grep -Fq 'https://timebill.indiacybercafe.com/api/send-email.php' app/src/main/java/com/timebill/stopwatch/repository/EmailRepository.kt
+          grep -Fq 'timebill-icc-default-rtdb.firebaseio.com' app/google-services.json
       - name: Run unit tests
         run: ./gradlew --no-daemon testDebugUnitTest
