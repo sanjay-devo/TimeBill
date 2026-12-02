@@ -131,7 +131,7 @@ class MainActivity : AppCompatActivity() {
                         if (!binding.homeHero.etHourlyRate.isFocused) {
                             isFormatting = true
                             binding.homeHero.etHourlyRate.setText(formatRate(rate))
-                            binding.homeHero.tilHourlyRate.prefixText = CurrencyManager.symbol(CurrencyManager.defaultCurrencyCode())
+                            binding.homeHero.tilHourlyRate.prefixText = CurrencyManager.symbol(PreferenceManager(this@MainActivity).getGlobalSettings().currencyCode)
                             isFormatting = false
                         }
                     }
