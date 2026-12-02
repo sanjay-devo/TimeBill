@@ -35,6 +35,7 @@ import com.timebill.stopwatch.utils.AppUtils
 import com.timebill.stopwatch.utils.PdfUtils
 import com.timebill.stopwatch.utils.PreferenceManager
 import com.timebill.stopwatch.utils.LocaleManager
+import com.timebill.stopwatch.utils.CurrencyManager
 import com.timebill.stopwatch.viewmodel.SessionDetailsViewModel
 import com.timebill.stopwatch.viewmodel.ViewModelFactory
 import kotlinx.coroutines.flow.collectLatest
@@ -439,23 +440,27 @@ class SessionDetailsActivity : AppCompatActivity() {
         binding.etSessionId.setText(session.id)
         binding.etInvoiceNumberSummary.setText(if (!session.invoiceNumber.isNullOrEmpty()) session.invoiceNumber else session.receiptNumber)
         
-        val sdfDate = SimpleDateFormat("dd MMM yyyy", Locale.getDefault())
-        val sdfTime = SimpleDateFormat("hh:mm a", Locale.getDefault())
-        
-        binding.etSessionDate.setText(sdfDate.format(Date(session.startTime ?: 0L)))
-        binding.etStartTime.setText(sdfTime.format(Date(session.startTime ?: 0L)))
-        binding.etEndTime.setText(if (session.endTime != 0L) sdfTime.format(Date(session.endTime ?: 0L)) else "-")
+        val settings = PreferenceManager(this).getGlobalSettings()
+        val currencyCode = session.currencyCode?.takeIf { it.isNotBlank() } ?: settings.currencyCode
+        val startTimestamp = session.startTime ?: 0L
+        val endTimestamp = session.endTime ?: 0L
+
+        binding.etSessionDate.setText(LocaleManager.formatDate(startTimestamp, settings.datePattern, settings.languageTag, settings.timeZoneId))
+        binding.etStartTime.setText(LocaleManager.formatTime(startTimestamp, settings.use24HourTime, settings.languageTag, settings.timeZoneId))
+        binding.etEndTime.setText(if (endTimestamp > 0L) LocaleManager.formatTime(endTimestamp, settings.use24HourTime, settings.languageTag, settings.timeZoneId) else "-")
         binding.etDuration.setText(AppUtils.formatDuration(session.durationMillis ?: 0L))
-        binding.etHourlyRateSummary.setText(String.format(Locale.getDefault(), "₹%.2f/hr", session.hourlyRate ?: 0.0))
-        binding.etTotalEarnings.setText(String.format(Locale.getDefault(), "₹%.2f", session.earnings ?: 0.0))
-        
+        binding.etHourlyRateSummary.setText("${CurrencyManager.format(session.hourlyRate ?: 0.0, currencyCode)}/hr")
+        binding.etTotalEarnings.setText(CurrencyManager.format(session.totalAmount ?: session.earnings ?: 0.0, currencyCode))
+
         binding.atvStatus.setText(session.status, false)
 
         binding.etInvoiceNumber.setText(if (!session.invoiceNumber.isNullOrEmpty()) session.invoiceNumber else session.receiptNumber)
-        
-        val invoiceTs = if (session.invoiceTimestamp != 0L) session.invoiceTimestamp!! else if (session.receiptTimestamp != 0L) session.receiptTimestamp!! else (session.createdAt ?: session.timestamp ?: 0L)
-        binding.etInvoiceDate.setText(sdfDate.format(Date(invoiceTs)))
-        binding.etGeneratedTime.setText(sdfTime.format(Date(invoiceTs)))
+
+        val invoiceTs = session.invoiceTimestamp?.takeIf { it > 0L }
+            ?: session.receiptTimestamp?.takeIf { it > 0L }
+            ?: (session.createdAt ?: session.timestamp ?: 0L)
+        binding.etInvoiceDate.setText(LocaleManager.formatDate(invoiceTs, settings.datePattern, settings.languageTag, settings.timeZoneId))
+        binding.etGeneratedTime.setText(LocaleManager.formatTime(invoiceTs, settings.use24HourTime, settings.languageTag, settings.timeZoneId))
     }
 
     private fun populateProfileData(profile: UserProfile?) {
