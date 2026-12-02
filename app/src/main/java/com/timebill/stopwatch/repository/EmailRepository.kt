@@ -3,6 +3,7 @@ package com.timebill.stopwatch.repository
 import android.util.Log
 import com.timebill.stopwatch.model.Session
 import com.timebill.stopwatch.model.UserProfile
+import com.timebill.stopwatch.utils.CurrencyManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
@@ -47,7 +48,14 @@ class EmailRepository {
             val formattedTime = sdfTime.format(Date(invoiceTimestamp))
 
             val businessName = if (!profile.businessName.isNullOrEmpty()) profile.businessName else profile.fullName ?: ""
-            val businessAddress = "${profile.addressLine1 ?: ""}, ${profile.addressLine2 ?: ""}, ${profile.city ?: ""}, ${profile.state ?: ""} - ${profile.pinCode ?: ""}"
+            val businessAddress = listOf(profile.addressLine1, profile.addressLine2, profile.city, profile.state, profile.pinCode)
+                .filterNot { it.isNullOrBlank() }.joinToString(", ")
+            val currency = session.currencyCode?.takeIf { it.isNotBlank() } ?: "INR"
+            val amountValue = session.earnings ?: 0.0
+            val subtotalValue = session.subtotal ?: amountValue
+            val taxValue = session.taxAmount ?: 0.0
+            val discountValue = session.discountAmount ?: 0.0
+            val totalValue = session.totalAmount ?: (subtotalValue - discountValue + taxValue)
 
             val requestBody = MultipartBody.Builder()
                 .setType(MultipartBody.FORM)
@@ -65,12 +73,12 @@ class EmailRepository {
                 .addFormDataPart("business_gst", profile.gstNumber ?: "")
                 .addFormDataPart("status", session.status ?: "Work Completed")
                 .addFormDataPart("duration", formatDuration(session.durationMillis ?: 0L))
-                .addFormDataPart("rate", String.format(Locale.US, "%.2f", session.hourlyRate ?: 0.0))
-                .addFormDataPart("amount", String.format(Locale.US, "%.2f", session.earnings ?: 0.0))
-                .addFormDataPart("subtotal", String.format(Locale.US, "%.2f", session.earnings ?: 0.0))
-                .addFormDataPart("tax", String.format(Locale.US, "%.2f", session.taxAmount ?: 0.0))
-                .addFormDataPart("discount", String.format(Locale.US, "%.2f", session.discountAmount ?: 0.0))
-                .addFormDataPart("total", String.format(Locale.US, "%.2f", session.totalAmount ?: session.earnings ?: 0.0))
+                .addFormDataPart("rate", CurrencyManager.format(session.hourlyRate ?: 0.0, currency) + " / hour")
+                .addFormDataPart("amount", CurrencyManager.format(amountValue, currency))
+                .addFormDataPart("subtotal", CurrencyManager.format(subtotalValue, currency))
+                .addFormDataPart("tax", CurrencyManager.format(taxValue, currency))
+                .addFormDataPart("discount", CurrencyManager.format(discountValue, currency))
+                .addFormDataPart("total", CurrencyManager.format(totalValue, currency))
                 .addFormDataPart("generated_date", formattedDate)
                 .addFormDataPart("generated_time", formattedTime)
                 .addFormDataPart("business_phone", profile.mobile ?: "")
