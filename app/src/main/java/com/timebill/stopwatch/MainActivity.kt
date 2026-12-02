@@ -345,8 +345,14 @@ class MainActivity : AppCompatActivity() {
                 // Save current timer text before reset
                 val currentTimer = binding.homeHero.tvTimer.text.toString()
                 val session = viewModel.stopTimer()
-                viewModel.saveSession(session)
-                showSuccessDialog(session, currentTimer)
+                lifecycleScope.launch {
+                    try {
+                        viewModel.saveSession(session)
+                        showSuccessDialog(session, currentTimer)
+                    } catch (error: Exception) {
+                        Toast.makeText(this@MainActivity, "Session could not be saved. Please check your connection and try again.", Toast.LENGTH_LONG).show()
+                    }
+                }
             } else {
                 // Trigger Start feedback
                 HapticFeedbackHelper.triggerStartFeedback(this)
