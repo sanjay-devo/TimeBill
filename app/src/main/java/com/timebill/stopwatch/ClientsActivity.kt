@@ -69,6 +69,12 @@ class ClientsActivity : AppCompatActivity() {
                 intent.putExtra("CLIENT_MOBILE", client.mobile)
                 intent.putExtra("CLIENT_EMAIL", client.email)
                 intent.putExtra("CLIENT_ADDRESS", client.address)
+                intent.putExtra("CLIENT_COUNTRY_CODE", client.countryCode)
+                intent.putExtra("CLIENT_CURRENCY_CODE", client.currencyCode)
+                intent.putExtra("CLIENT_HOURLY_RATE", client.hourlyRate?.toString())
+                intent.putExtra("CLIENT_TAX_NAME", client.taxName)
+                intent.putExtra("CLIENT_TAX_RATE", client.taxRatePercent?.toString())
+                intent.putExtra("CLIENT_TAX_INCLUSIVE", client.taxInclusive ?: false)
                 startActivity(intent)
             },
             onDelete = { client ->
