@@ -2,8 +2,10 @@ package com.timebill.stopwatch.repository
 
 import android.util.Log
 import com.timebill.stopwatch.model.Session
+import com.timebill.stopwatch.model.GlobalSettings
 import com.timebill.stopwatch.model.UserProfile
 import com.timebill.stopwatch.utils.CurrencyManager
+import com.timebill.stopwatch.utils.LocaleManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
@@ -31,7 +33,7 @@ class EmailRepository {
     private val apiUrl = "https://timebill.indiacybercafe.com/api/send-email.php"
     private val TAG = "EmailRepository"
 
-    suspend fun sendInvoiceEmail(session: Session, profile: UserProfile, pdfFile: File): Result<String> {
+    suspend fun sendInvoiceEmail(session: Session, profile: UserProfile, pdfFile: File, settings: GlobalSettings): Result<String> {
         return withContext(Dispatchers.IO) {
             if (!pdfFile.isFile || pdfFile.length() <= 0L) {
                 return@withContext Result.failure(
@@ -40,12 +42,9 @@ class EmailRepository {
             }
 
             val invoiceNo = session.invoiceNumber ?: session.receiptNumber ?: ""
-            val invoiceTimestamp = session.invoiceTimestamp ?: 0L
-            val sdfDate = SimpleDateFormat("dd MMM yyyy", Locale.getDefault())
-            val sdfTime = SimpleDateFormat("hh:mm a", Locale.getDefault())
-
-            val formattedDate = sdfDate.format(Date(invoiceTimestamp))
-            val formattedTime = sdfTime.format(Date(invoiceTimestamp))
+            val invoiceTimestamp = session.invoiceTimestamp?.takeIf { it > 0L } ?: System.currentTimeMillis()
+            val formattedDate = LocaleManager.formatDate(invoiceTimestamp, settings.datePattern, settings.languageTag, settings.timeZoneId)
+            val formattedTime = LocaleManager.formatTime(invoiceTimestamp, settings.use24HourTime, settings.languageTag, settings.timeZoneId)
 
             val businessName = if (!profile.businessName.isNullOrEmpty()) profile.businessName else profile.fullName ?: ""
             val businessAddress = listOf(profile.addressLine1, profile.addressLine2, profile.city, profile.state, profile.pinCode)
@@ -64,8 +63,8 @@ class EmailRepository {
                 .addFormDataPart("work_name", session.workName ?: "")
                 .addFormDataPart("invoice_no", invoiceNo)
                 .addFormDataPart("invoice_date", formattedDate)
-                .addFormDataPart("total_amount", String.format(Locale.US, "%.2f", session.totalAmount ?: session.earnings ?: 0.0))
-                .addFormDataPart("currency_code", session.currencyCode ?: "INR")
+                .addFormDataPart("total_amount", CurrencyManager.format(totalValue, currency))
+                .addFormDataPart("currency_code", currency)
                 .addFormDataPart("business_name", businessName)
                 .addFormDataPart("business_email", profile.email ?: "")
                 .addFormDataPart("business_mobile", profile.mobile ?: "")
