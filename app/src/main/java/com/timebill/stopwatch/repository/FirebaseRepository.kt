@@ -5,6 +5,7 @@ import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.database.ValueEventListener
 import com.timebill.stopwatch.model.Client
+import com.timebill.stopwatch.model.GlobalSettings
 import com.timebill.stopwatch.model.Session
 import com.timebill.stopwatch.model.UserProfile
 import kotlinx.coroutines.channels.awaitClose
@@ -14,6 +15,25 @@ import kotlinx.coroutines.tasks.await
 
 class FirebaseRepository(private val guestId: String) {
     private val database = FirebaseDatabase.getInstance().reference.child("users").child(guestId)
+
+    /** Global preferences are stored per local guest profile and mirrored for this installation. */
+    suspend fun saveGlobalSettings(settings: GlobalSettings) {
+        database.child("globalSettings").setValue(settings).await()
+    }
+
+    fun getGlobalSettings(): Flow<GlobalSettings> = callbackFlow {
+        val ref = database.child("globalSettings")
+        val listener = object : ValueEventListener {
+            override fun onDataChange(snapshot: DataSnapshot) {
+                trySend(snapshot.getValue(GlobalSettings::class.java) ?: GlobalSettings())
+            }
+            override fun onCancelled(error: DatabaseError) {
+                close(error.toException())
+            }
+        }
+        ref.addValueEventListener(listener)
+        awaitClose { ref.removeEventListener(listener) }
+    }
 
     suspend fun saveSession(session: Session) {
         val sessionId = database.child("sessions").push().key ?: return
