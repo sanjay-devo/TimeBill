@@ -16,6 +16,8 @@ import com.timebill.stopwatch.databinding.ActivityAddEditClientBinding
 import com.timebill.stopwatch.model.Client
 import com.timebill.stopwatch.repository.FirebaseRepository
 import com.timebill.stopwatch.utils.PreferenceManager
+import java.util.Currency
+import java.util.Locale
 import com.timebill.stopwatch.viewmodel.ClientsViewModel
 import com.timebill.stopwatch.viewmodel.ViewModelFactory
 import kotlinx.coroutines.launch
@@ -68,6 +70,12 @@ class AddEditClientActivity : AppCompatActivity() {
             binding.etMobile.setText(intent.getStringExtra("CLIENT_MOBILE"))
             binding.etEmail.setText(intent.getStringExtra("CLIENT_EMAIL"))
             binding.etAddress.setText(intent.getStringExtra("CLIENT_ADDRESS"))
+            binding.etCountryCode.setText(intent.getStringExtra("CLIENT_COUNTRY_CODE"))
+            binding.etCurrencyCode.setText(intent.getStringExtra("CLIENT_CURRENCY_CODE"))
+            binding.etHourlyRate.setText(intent.getStringExtra("CLIENT_HOURLY_RATE"))
+            binding.etTaxName.setText(intent.getStringExtra("CLIENT_TAX_NAME"))
+            binding.etTaxRate.setText(intent.getStringExtra("CLIENT_TAX_RATE"))
+            binding.switchTaxInclusive.isChecked = intent.getBooleanExtra("CLIENT_TAX_INCLUSIVE", false)
         }
     }
 
@@ -88,6 +96,28 @@ class AddEditClientActivity : AppCompatActivity() {
         val mobile = binding.etMobile.text.toString().trim()
         val email = binding.etEmail.text.toString().trim()
         val address = binding.etAddress.text.toString().trim()
+        val countryCode = binding.etCountryCode.text.toString().trim().uppercase(Locale.ROOT)
+        val currencyCode = binding.etCurrencyCode.text.toString().trim().uppercase(Locale.ROOT)
+        val hourlyRate = binding.etHourlyRate.text.toString().trim().replace(',', '.').toDoubleOrNull()
+        val taxName = binding.etTaxName.text.toString().trim()
+        val taxRate = binding.etTaxRate.text.toString().trim().replace(',', '.').toDoubleOrNull() ?: 0.0
+
+        if (countryCode.isNotEmpty() && countryCode.length != 2) {
+            binding.etCountryCode.error = "Enter a 2-letter ISO country code"
+            return
+        }
+        if (currencyCode.isNotEmpty() && runCatching { Currency.getInstance(currencyCode) }.isFailure) {
+            binding.etCurrencyCode.error = "Enter a valid ISO 4217 currency code"
+            return
+        }
+        if (hourlyRate != null && (!hourlyRate.isFinite() || hourlyRate < 0.0)) {
+            binding.etHourlyRate.error = "Enter a valid non-negative rate"
+            return
+        }
+        if (!taxRate.isFinite() || taxRate !in 0.0..100.0) {
+            binding.etTaxRate.error = "Tax rate must be between 0 and 100"
+            return
+        }
 
         if (email.isNotEmpty() && !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
             binding.tilEmail.error = getString(R.string.msg_invalid_email)
@@ -101,7 +131,13 @@ class AddEditClientActivity : AppCompatActivity() {
             clientName = name,
             mobile = mobile,
             email = email,
-            address = address
+            address = address,
+            countryCode = countryCode,
+            currencyCode = currencyCode.ifBlank { null },
+            hourlyRate = hourlyRate,
+            taxName = taxName,
+            taxRatePercent = taxRate,
+            taxInclusive = binding.switchTaxInclusive.isChecked
         )
 
         lifecycleScope.launch {
