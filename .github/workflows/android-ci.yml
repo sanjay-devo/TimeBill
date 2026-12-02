@@ -30,6 +30,8 @@ jobs:
           grep -Fq 'timebill-icc-default-rtdb.firebaseio.com' app/google-services.json
           grep -Fq 'id = UUID.randomUUID().toString()' app/src/main/java/com/timebill/stopwatch/viewmodel/StopwatchViewModel.kt
           grep -Fq 'session.id?.takeIf' app/src/main/java/com/timebill/stopwatch/repository/FirebaseRepository.kt
+          grep -Fq 'etCurrencyCode' app/src/main/res/layout/activity_add_edit_client.xml
+          grep -Fq 'etTaxRate' app/src/main/res/layout/activity_add_edit_client.xml
           grep -Fq '"invoice_no"' app/src/main/java/com/timebill/stopwatch/repository/EmailRepository.kt
           grep -Fq '"client_name"' app/src/main/java/com/timebill/stopwatch/repository/EmailRepository.kt
           grep -Fq '"client_email"' app/src/main/java/com/timebill/stopwatch/repository/EmailRepository.kt
