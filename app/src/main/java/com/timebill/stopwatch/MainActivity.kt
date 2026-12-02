@@ -71,16 +71,16 @@ class MainActivity : AppCompatActivity() {
                 binding.homeHero.etClientName.setText(clientName)
             }
             val selectedCurrency = data?.getStringExtra("SELECTED_CLIENT_CURRENCY").orEmpty()
+            val globalCurrency = PreferenceManager(this).getGlobalSettings().currencyCode
+            val activeCurrency = selectedCurrency.ifBlank { globalCurrency }
             viewModel.setClientTaxDetails(
                 data?.getStringExtra("SELECTED_CLIENT_TAX_NAME").orEmpty(),
                 data?.getDoubleExtra("SELECTED_CLIENT_TAX_RATE", 0.0) ?: 0.0,
                 data?.getBooleanExtra("SELECTED_CLIENT_TAX_INCLUSIVE", false) ?: false
             )
             selectedClientCurrencyCode = selectedCurrency.takeIf { it.isNotBlank() }
-            if (selectedCurrency.isNotBlank()) {
-                viewModel.setCurrencyCode(selectedCurrency)
-                binding.homeHero.tilHourlyRate.prefixText = CurrencyManager.symbol(selectedCurrency)
-            }
+            viewModel.setCurrencyCode(activeCurrency)
+            binding.homeHero.tilHourlyRate.prefixText = CurrencyManager.symbol(activeCurrency)
             val selectedRate = data?.getDoubleExtra("SELECTED_CLIENT_RATE", 0.0) ?: 0.0
             if (selectedRate > 0.0) {
                 isFormatting = true
