@@ -5,103 +5,106 @@ import com.timebill.stopwatch.model.Session
 import com.timebill.stopwatch.model.UserProfile
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import okhttp3.*
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
+import okhttp3.MultipartBody
+import okhttp3.OkHttpClient
+import okhttp3.Request
 import okhttp3.RequestBody.Companion.asRequestBody
 import java.io.File
 import java.io.IOException
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.concurrent.TimeUnit
 
 class EmailRepository {
-    private val client = OkHttpClient()
+    // The provider/API secret belongs only on the Hostinger server.
+    // Never add an API key or shared secret to this Android request.
+    private val client = OkHttpClient.Builder()
+        .connectTimeout(20, TimeUnit.SECONDS)
+        .writeTimeout(60, TimeUnit.SECONDS)
+        .readTimeout(60, TimeUnit.SECONDS)
+        .callTimeout(90, TimeUnit.SECONDS)
+        .build()
+
     private val apiUrl = "https://timebill.indiacybercafe.com/api/send-email.php"
     private val TAG = "EmailRepository"
 
     suspend fun sendInvoiceEmail(session: Session, profile: UserProfile, pdfFile: File): Result<String> {
         return withContext(Dispatchers.IO) {
+            if (!pdfFile.isFile || pdfFile.length() <= 0L) {
+                return@withContext Result.failure(
+                    IOException("Invoice PDF is missing or empty. Please generate the invoice again.")
+                )
+            }
+
             val invoiceNo = session.invoiceNumber ?: session.receiptNumber ?: ""
             val invoiceTimestamp = session.invoiceTimestamp ?: 0L
             val sdfDate = SimpleDateFormat("dd MMM yyyy", Locale.getDefault())
             val sdfTime = SimpleDateFormat("hh:mm a", Locale.getDefault())
-            
+
             val formattedDate = sdfDate.format(Date(invoiceTimestamp))
             val formattedTime = sdfTime.format(Date(invoiceTimestamp))
 
             val businessName = if (!profile.businessName.isNullOrEmpty()) profile.businessName else profile.fullName ?: ""
             val businessAddress = "${profile.addressLine1 ?: ""}, ${profile.addressLine2 ?: ""}, ${profile.city ?: ""}, ${profile.state ?: ""} - ${profile.pinCode ?: ""}"
 
-            val builder = MultipartBody.Builder()
+            val requestBody = MultipartBody.Builder()
                 .setType(MultipartBody.FORM)
-                // Original fields
                 .addFormDataPart("client_name", session.clientName ?: "")
                 .addFormDataPart("client_email", session.clientEmail ?: "")
                 .addFormDataPart("work_name", session.workName ?: "")
                 .addFormDataPart("invoice_no", invoiceNo)
                 .addFormDataPart("invoice_date", formattedDate)
-                .addFormDataPart("total_amount", String.format(Locale.getDefault(), "%.2f", session.totalAmount ?: session.earnings ?: 0.0))
+                .addFormDataPart("total_amount", String.format(Locale.US, "%.2f", session.totalAmount ?: session.earnings ?: 0.0))
                 .addFormDataPart("currency_code", session.currencyCode ?: "INR")
-                
-                // Business Details
                 .addFormDataPart("business_name", businessName)
                 .addFormDataPart("business_email", profile.email ?: "")
                 .addFormDataPart("business_mobile", profile.mobile ?: "")
                 .addFormDataPart("business_address", businessAddress)
                 .addFormDataPart("business_gst", profile.gstNumber ?: "")
-                
-                // New required fields from API
                 .addFormDataPart("status", session.status ?: "Work Completed")
                 .addFormDataPart("duration", formatDuration(session.durationMillis ?: 0L))
-                .addFormDataPart("rate", String.format(Locale.getDefault(), "%.2f", session.hourlyRate ?: 0.0))
-                .addFormDataPart("amount", String.format(Locale.getDefault(), "%.2f", session.earnings ?: 0.0))
-                .addFormDataPart("subtotal", String.format(Locale.getDefault(), "%.2f", session.earnings ?: 0.0))
-                .addFormDataPart("tax", String.format(Locale.getDefault(), "%.2f", session.taxAmount ?: 0.0))
-                .addFormDataPart("discount", String.format(Locale.getDefault(), "%.2f", session.discountAmount ?: 0.0))
-                .addFormDataPart("total", String.format(Locale.getDefault(), "%.2f", session.totalAmount ?: session.earnings ?: 0.0))
+                .addFormDataPart("rate", String.format(Locale.US, "%.2f", session.hourlyRate ?: 0.0))
+                .addFormDataPart("amount", String.format(Locale.US, "%.2f", session.earnings ?: 0.0))
+                .addFormDataPart("subtotal", String.format(Locale.US, "%.2f", session.earnings ?: 0.0))
+                .addFormDataPart("tax", String.format(Locale.US, "%.2f", session.taxAmount ?: 0.0))
+                .addFormDataPart("discount", String.format(Locale.US, "%.2f", session.discountAmount ?: 0.0))
+                .addFormDataPart("total", String.format(Locale.US, "%.2f", session.totalAmount ?: session.earnings ?: 0.0))
                 .addFormDataPart("generated_date", formattedDate)
                 .addFormDataPart("generated_time", formattedTime)
                 .addFormDataPart("business_phone", profile.mobile ?: "")
-
-                // PDF File
                 .addFormDataPart(
                     "invoice_pdf",
                     "Invoice-$invoiceNo.pdf",
                     pdfFile.asRequestBody("application/pdf".toMediaTypeOrNull())
                 )
-
-            val requestBody = builder.build()
-
-            // Logging request fields for debugging (excluding API key)
-            Log.d(TAG, "--- Outgoing Email API Request ---")
-            requestBody.parts.forEach { part ->
-                val contentDisposition = part.headers?.get("Content-Disposition")
-                if (contentDisposition != null && !contentDisposition.contains("filename=")) {
-                    val name = contentDisposition.substringAfter("name=\"").substringBefore("\"")
-                    // Note: This is simplified as part.body.writeTo requires a buffer, 
-                    // for logging we'll just track the keys being sent.
-                    Log.d(TAG, "Field: $name")
-                }
-            }
-            Log.d(TAG, "API URL: $apiUrl")
-            Log.d(TAG, "----------------------------------")
+                .build()
 
             val request = Request.Builder()
                 .url(apiUrl)
+                .header("Accept", "application/json")
                 .post(requestBody)
                 .build()
 
             try {
-                val response = client.newCall(request).execute()
-                val bodyString = response.body?.string()
-                if (response.isSuccessful) {
-                    Result.success(bodyString ?: "Success")
-                } else {
-                    Log.e(TAG, "API Error: ${response.code} - $bodyString")
-                    Result.failure(Exception("Error ${response.code}: ${response.message}\n$bodyString"))
+                client.newCall(request).execute().use { response ->
+                    val bodyString = response.body?.string().orEmpty()
+                    if (response.isSuccessful) {
+                        Result.success(bodyString.ifBlank { "Invoice email sent successfully." })
+                    } else {
+                        Log.e(TAG, "Email API failed with HTTP ${response.code}")
+                        Result.failure(
+                            IOException(
+                                bodyString.ifBlank {
+                                    "Email service returned HTTP ${response.code}: ${response.message}"
+                                }
+                            )
+                        )
+                    }
                 }
             } catch (e: IOException) {
-                Log.e(TAG, "Network Error", e)
+                Log.e(TAG, "Invoice email network request failed", e)
                 Result.failure(e)
             }
         }
@@ -110,7 +113,7 @@ class EmailRepository {
     private fun formatDuration(millis: Long): String {
         val seconds = (millis / 1000) % 60
         val minutes = (millis / (1000 * 60)) % 60
-        val hours = (millis / (1000 * 60 * 60))
+        val hours = millis / (1000 * 60 * 60)
         return String.format(Locale.getDefault(), "%02d:%02d:%02d", hours, minutes, seconds)
     }
 }
