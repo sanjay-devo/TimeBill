@@ -28,6 +28,8 @@ jobs:
         run: |
           grep -Fq 'https://timebill.indiacybercafe.com/api/send-email.php' app/src/main/java/com/timebill/stopwatch/repository/EmailRepository.kt
           grep -Fq 'timebill-icc-default-rtdb.firebaseio.com' app/google-services.json
+          grep -Fq 'id = UUID.randomUUID().toString()' app/src/main/java/com/timebill/stopwatch/viewmodel/StopwatchViewModel.kt
+          grep -Fq 'session.id?.takeIf' app/src/main/java/com/timebill/stopwatch/repository/FirebaseRepository.kt
           grep -Fq '"invoice_no"' app/src/main/java/com/timebill/stopwatch/repository/EmailRepository.kt
           grep -Fq '"client_name"' app/src/main/java/com/timebill/stopwatch/repository/EmailRepository.kt
           grep -Fq '"client_email"' app/src/main/java/com/timebill/stopwatch/repository/EmailRepository.kt
