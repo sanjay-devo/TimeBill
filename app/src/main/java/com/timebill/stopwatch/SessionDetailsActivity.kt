@@ -563,7 +563,7 @@ class SessionDetailsActivity : AppCompatActivity() {
         }
 
         val sessionForPdf = updatedSession.copy(invoiceNumber = invoiceNum)
-        val pdfDocument = PdfUtils.createPdfDocument(sessionForPdf, profile)
+        val pdfDocument = PdfUtils.createPdfDocument(sessionForPdf, profile, PreferenceManager(this).getGlobalSettings())
         handlePdfAction(pdfDocument, invoiceNum, action)
     }
 
