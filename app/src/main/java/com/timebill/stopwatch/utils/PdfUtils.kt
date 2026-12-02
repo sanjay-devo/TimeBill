@@ -227,7 +227,7 @@ object PdfUtils {
         canvas.drawRect(summaryX, yPos, summaryX + summaryWidth, yPos + 105f, paint)
         paint.color = Color.LTGRAY
         paint.style = Paint.Style.STROKE
-        canvas.drawRect(summaryX, yPos, summaryX + summaryWidth, yPos + 80f, paint)
+        canvas.drawRect(summaryX, yPos, summaryX + summaryWidth, yPos + 105f, paint)
         paint.style = Paint.Style.FILL
         
         yPos += 20f
