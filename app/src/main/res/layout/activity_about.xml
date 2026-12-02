@@ -5,7 +5,7 @@
     android:id="@+id/drawerLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/header_bg"
+    android:background="@color/canvas"
     tools:context=".AboutActivity">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -43,10 +43,7 @@
 
                     <com.google.android.material.card.MaterialCardView
                         android:layout_width="100dp"
-                        android:layout_height="100dp"
-                        app:cardCornerRadius="24dp"
-                        app:cardElevation="4dp"
-                        app:strokeWidth="0dp">
+                        android:layout_height="100dp">
 
                         <ImageView
                             android:layout_width="match_parent"
@@ -61,17 +58,17 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
-                        android:fontFamily="sans-serif-black"
+                        android:fontFamily="sans-serif-medium"
                         android:text="@string/app_name"
-                        android:textColor="@color/header_text"
-                        android:textSize="28sp" />
+                        android:textColor="@color/ink"
+                        android:textSize="32sp" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="sans-serif-medium"
                         android:text="@string/nav_header_subtitle"
-                        android:textColor="@color/accent_gold"
+                        android:textColor="@color/primary"
                         android:textSize="14sp"
                         android:textStyle="bold" />
 
@@ -81,11 +78,7 @@
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="16dp"
-                    app:cardBackgroundColor="@color/white"
-                    app:cardCornerRadius="16dp"
-                    app:cardElevation="2dp"
-                    app:strokeWidth="0dp">
+                    android:layout_marginBottom="16dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -98,8 +91,8 @@
                             android:layout_height="wrap_content"
                             android:fontFamily="sans-serif-medium"
                             android:text="@string/label_about_timebill"
-                            android:textColor="@color/header_text"
-                            android:textSize="18sp" />
+                            android:textColor="@color/ink"
+                            android:textSize="20sp" />
 
                         <TextView
                             android:layout_width="match_parent"
@@ -107,7 +100,7 @@
                             android:layout_marginTop="8dp"
                             android:lineSpacingExtra="4sp"
                             android:text="@string/desc_about_timebill"
-                            android:textColor="@color/label_text"
+                            android:textColor="@color/ink_secondary"
                             android:textSize="14sp" />
 
                     </LinearLayout>
@@ -118,11 +111,7 @@
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="16dp"
-                    app:cardBackgroundColor="@color/white"
-                    app:cardCornerRadius="16dp"
-                    app:cardElevation="2dp"
-                    app:strokeWidth="0dp">
+                    android:layout_marginBottom="16dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -135,15 +124,15 @@
                             android:layout_height="wrap_content"
                             android:fontFamily="sans-serif-medium"
                             android:text="@string/label_premium_features"
-                            android:textColor="@color/header_text"
-                            android:textSize="18sp" />
+                            android:textColor="@color/ink"
+                            android:textSize="20sp" />
 
                         <View
                             android:layout_width="match_parent"
                             android:layout_height="1dp"
                             android:layout_marginTop="12dp"
                             android:layout_marginBottom="12dp"
-                            android:background="@color/header_divider" />
+                            android:background="@color/border" />
 
                         <!-- Feature Items -->
                         <include layout="@layout/item_about_feature" android:id="@+id/feature_stopwatch" />
@@ -163,11 +152,7 @@
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="24dp"
-                    app:cardBackgroundColor="@color/white"
-                    app:cardCornerRadius="16dp"
-                    app:cardElevation="2dp"
-                    app:strokeWidth="0dp">
+                    android:layout_marginBottom="24dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -180,15 +165,15 @@
                             android:layout_height="wrap_content"
                             android:fontFamily="sans-serif-medium"
                             android:text="@string/label_app_info"
-                            android:textColor="@color/header_text"
-                            android:textSize="18sp" />
+                            android:textColor="@color/ink"
+                            android:textSize="20sp" />
 
                         <View
                             android:layout_width="match_parent"
                             android:layout_height="1dp"
                             android:layout_marginTop="12dp"
                             android:layout_marginBottom="12dp"
-                            android:background="@color/header_divider" />
+                            android:background="@color/border" />
 
                         <include layout="@layout/item_about_info" android:id="@+id/info_version" />
                         <include layout="@layout/item_about_info" android:id="@+id/info_package" />
@@ -208,7 +193,7 @@
                     android:layout_marginBottom="32dp"
                     android:gravity="center"
                     android:text="@string/label_footer_copyright"
-                    android:textColor="@color/label_text"
+                    android:textColor="@color/ink_secondary"
                     android:textSize="14sp"
                     android:fontFamily="sans-serif-medium" />
 
@@ -223,13 +208,10 @@
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
         android:layout_gravity="start"
-        android:background="@color/drawer_bg"
         app:headerLayout="@layout/drawer_header"
         app:itemIconPadding="24dp"
         app:itemIconSize="24dp"
-        app:itemIconTint="@color/header_text"
         app:itemShapeAppearanceOverlay="@style/ShapeAppearanceOverlay.App.CornerSize10"
-        app:itemTextColor="@color/header_text"
         app:menu="@menu/drawer_menu" />
 
 </androidx.drawerlayout.widget.DrawerLayout>

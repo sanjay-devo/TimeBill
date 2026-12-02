@@ -99,7 +99,7 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        currentBorderColor = ContextCompat.getColor(this, R.color.accent_gold)
+        currentBorderColor = ContextCompat.getColor(this, R.color.primary)
         setupWindowInsets()
         setupViewModel()
         setupClickListeners()
@@ -201,8 +201,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun updateUI(isRunning: Boolean, isPaused: Boolean) {
-        val goldColor = ContextCompat.getColor(this, R.color.accent_gold)
-        val redColor = android.graphics.Color.parseColor("#E53935")
+        val goldColor = ContextCompat.getColor(this, R.color.primary)
+        val redColor = ContextCompat.getColor(this, R.color.danger)
 
         // Large Home Button UI
         if (isRunning) {

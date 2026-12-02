@@ -5,14 +5,14 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
+    android:background="@color/canvas"
     tools:context=".WebViewActivity">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/headerRoot"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/header_bg"
+        android:background="@color/canvas"
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageButton
@@ -38,7 +38,7 @@
             android:layout_marginEnd="16dp"
             android:fontFamily="sans-serif-medium"
             android:gravity="center"
-            android:textColor="@color/header_text"
+            android:textColor="@color/ink"
             android:textSize="20sp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -49,7 +49,7 @@
         <View
             android:layout_width="0dp"
             android:layout_height="1dp"
-            android:background="@color/header_divider"
+            android:background="@color/border"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent" />
@@ -70,7 +70,7 @@
         android:id="@+id/progressBar"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:indeterminateTint="@color/accent_gold"
+        android:indeterminateTint="@color/primary"
         android:visibility="visible"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -93,7 +93,7 @@
             android:layout_width="80dp"
             android:layout_height="80dp"
             android:src="@drawable/ic_wifi_off_rounded"
-            app:tint="@color/accent_gold" />
+            app:tint="@color/primary" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -101,17 +101,16 @@
             android:layout_marginTop="16dp"
             android:fontFamily="sans-serif-medium"
             android:text="@string/msg_connection_failed"
-            android:textColor="@color/header_text"
-            android:textSize="18sp" />
+            android:textColor="@color/ink"
+            android:textSize="20sp" />
 
         <Button
             android:id="@+id/btnRetry"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:backgroundTint="@color/accent_gold"
             android:text="@string/label_retry"
-            android:textColor="@color/white" />
+            style="@style/Widget.TimeBill.Button" />
 
     </LinearLayout>
 

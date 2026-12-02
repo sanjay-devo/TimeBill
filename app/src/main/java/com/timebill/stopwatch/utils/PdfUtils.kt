@@ -20,9 +20,9 @@ object PdfUtils {
         val page = pdfDocument.startPage(pageInfo)
         val canvas = page.canvas
 
-        val gold = Color.parseColor("#D4AE7A")
-        val darkBrown = Color.parseColor("#2E1A17")
-        val labelColor = Color.parseColor("#7A6A63")
+        val gold = Color.parseColor("#0D0D0D")
+        val darkBrown = Color.parseColor("#0D0D0D")
+        val labelColor = Color.parseColor("#5D5D5D")
 
         canvas.drawColor(Color.WHITE)
 

@@ -28,8 +28,8 @@
             android:layout_height="wrap_content"
             android:fontFamily="sans-serif-medium"
             android:text="Feature Title"
-            android:textColor="@color/header_text"
-            android:textSize="15sp" />
+            android:textColor="@color/ink"
+            android:textSize="16sp" />
 
         <TextView
             android:id="@+id/featureDesc"
@@ -37,8 +37,8 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:text="Feature description goes here."
-            android:textColor="@color/label_text"
-            android:textSize="13sp" />
+            android:textColor="@color/ink_secondary"
+            android:textSize="14sp" />
 
     </LinearLayout>
 

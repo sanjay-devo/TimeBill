@@ -1,31 +1,146 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+    <!--
+        TimeBill theme, built from DESIGN.md (ChatGPT-style monochrome system).
+        Colors resolve from values/colors.xml (light) and values-night/colors.xml (dark).
+    -->
     <style name="Base.Theme.TimeBill" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <!-- Palette -->
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="colorPrimaryContainer">@color/secondary</item>
+        <item name="colorOnPrimaryContainer">@color/ink</item>
+        <item name="colorPrimaryInverse">@color/on_primary</item>
+        <item name="colorSecondary">@color/primary</item>
+        <item name="colorOnSecondary">@color/on_primary</item>
+        <item name="colorSecondaryContainer">@color/secondary</item>
+        <item name="colorOnSecondaryContainer">@color/ink</item>
+        <item name="colorTertiary">@color/primary</item>
+        <item name="colorOnTertiary">@color/on_primary</item>
+        <item name="colorTertiaryContainer">@color/secondary</item>
+        <item name="colorOnTertiaryContainer">@color/ink</item>
+        <item name="colorError">@color/danger</item>
+        <item name="colorOnError">@color/white</item>
+        <item name="android:colorBackground">@color/canvas</item>
+        <item name="colorOnBackground">@color/ink</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/ink</item>
+        <item name="colorSurfaceVariant">@color/secondary</item>
+        <item name="colorOnSurfaceVariant">@color/ink_secondary</item>
+        <item name="colorSurfaceContainerLowest">@color/surface</item>
+        <item name="colorSurfaceContainerLow">@color/surface</item>
+        <item name="colorSurfaceContainer">@color/surface</item>
+        <item name="colorSurfaceContainerHigh">@color/surface</item>
+        <item name="colorSurfaceContainerHighest">@color/secondary</item>
+        <item name="colorOutline">@color/border</item>
+        <item name="colorOutlineVariant">@color/border</item>
+        <item name="colorControlNormal">@color/ink</item>
+        <item name="colorControlActivated">@color/primary</item>
+        <item name="colorControlHighlight">@color/pressed_overlay</item>
+        <item name="android:textColorPrimary">@color/ink</item>
+        <item name="android:textColorSecondary">@color/ink_secondary</item>
+        <item name="android:textColorHint">@color/ink_secondary</item>
+        <item name="android:windowBackground">@color/canvas</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
+
+        <!-- Typography: Android system sans-serif only -->
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="fontFamily">sans-serif</item>
+        <item name="textAppearanceDisplaySmall">@style/TextAppearance.TimeBill.Display</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.TimeBill.Headline</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.TimeBill.Title</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.TimeBill.TitleMedium</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.TimeBill.Body</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.TimeBill.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.TimeBill.Button</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.TimeBill.Caption</item>
+
+        <!-- Shapes -->
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.TimeBill.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.TimeBill.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.TimeBill.Large</item>
+        <item name="shapeAppearanceCornerSmall">@style/ShapeAppearance.TimeBill.Small</item>
+        <item name="shapeAppearanceCornerMedium">@style/ShapeAppearance.TimeBill.Medium</item>
+        <item name="shapeAppearanceCornerLarge">@style/ShapeAppearance.TimeBill.Large</item>
+        <item name="shapeAppearanceCornerExtraLarge">@style/ShapeAppearance.TimeBill.Large</item>
+
+        <!-- Components -->
+        <item name="materialButtonStyle">@style/Widget.TimeBill.Button</item>
+        <item name="borderlessButtonStyle">@style/Widget.TimeBill.Button.Text</item>
+        <item name="materialCardViewStyle">@style/Widget.TimeBill.Card</item>
+        <item name="textInputStyle">@style/Widget.TimeBill.TextInput</item>
+        <item name="toolbarStyle">@style/Widget.TimeBill.Toolbar</item>
+        <item name="appBarLayoutStyle">@style/Widget.TimeBill.AppBar</item>
+        <item name="floatingActionButtonStyle">@style/Widget.TimeBill.Fab</item>
+        <item name="bottomNavigationStyle">@style/Widget.TimeBill.BottomNavigation</item>
+        <item name="navigationViewStyle">@style/Widget.TimeBill.NavigationView</item>
+        <item name="chipStyle">@style/Widget.TimeBill.Chip</item>
+        <item name="switchStyle">@style/Widget.TimeBill.Switch</item>
+        <item name="checkboxStyle">@style/Widget.TimeBill.CheckBox</item>
+        <item name="circularProgressIndicatorStyle">@style/Widget.TimeBill.CircularProgress</item>
+        <item name="snackbarStyle">@style/Widget.TimeBill.Snackbar</item>
+        <item name="snackbarTextViewStyle">@style/Widget.TimeBill.Snackbar.Text</item>
+        <item name="snackbarButtonStyle">@style/Widget.TimeBill.Snackbar.Button</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.TimeBill.BottomSheet</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.App.MaterialAlertDialog</item>
+        <item name="alertDialogTheme">@style/ThemeOverlay.App.MaterialAlertDialog</item>
+        <item name="android:alertDialogTheme">@style/ThemeOverlay.App.MaterialAlertDialog</item>
+        <item name="popupMenuStyle">@style/Widget.TimeBill.PopupMenu</item>
+        <item name="listPopupWindowStyle">@style/Widget.TimeBill.PopupMenu.ListPopupWindow</item>
+        <item name="android:buttonStyle">@style/Widget.TimeBill.Button</item>
+        <item name="android:textViewStyle">@style/Widget.TimeBill.TextView</item>
     </style>
 
     <style name="Theme.TimeBill" parent="Base.Theme.TimeBill">
-        <item name="materialAlertDialogTheme">@style/ThemeOverlay.App.MaterialAlertDialog</item>
         <item name="android:windowSoftInputMode">adjustResize</item>
     </style>
 
+    <!-- Dialogs: 16dp corners, 24dp padding, monochrome actions -->
     <style name="ThemeOverlay.App.MaterialAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
-        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.App.Dialog</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorSurfaceContainerHigh">@color/surface</item>
+        <item name="colorPrimary">@color/primary</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.TimeBill.Large</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.TimeBill.Large</item>
+        <item name="shapeAppearanceCornerExtraLarge">@style/ShapeAppearance.TimeBill.Large</item>
+        <item name="materialAlertDialogTitleTextStyle">@style/MaterialAlertDialog.TimeBill.Title</item>
+        <item name="materialAlertDialogBodyTextStyle">@style/MaterialAlertDialog.TimeBill.Body</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.TimeBill.Button.Text</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.TimeBill.Button.Text.Secondary</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Widget.TimeBill.Button.Text.Secondary</item>
     </style>
 
-    <style name="ShapeAppearance.App.Dialog" parent="ShapeAppearance.Material3.LargeComponent">
-        <item name="cornerSize">28dp</item>
+    <style name="MaterialAlertDialog.TimeBill.Title" parent="MaterialAlertDialog.Material3.Title.Text">
+        <item name="android:textAppearance">@style/TextAppearance.TimeBill.Title</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <style name="MaterialAlertDialog.TimeBill.Body" parent="MaterialAlertDialog.Material3.Body.Text">
+        <item name="android:textAppearance">@style/TextAppearance.TimeBill.BodySmall</item>
+        <item name="android:textColor">@color/ink_secondary</item>
+    </style>
+
+    <style name="ThemeOverlay.TimeBill.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.TimeBill.BottomSheet</item>
+        <item name="android:navigationBarColor">@color/surface</item>
     </style>
 
     <style name="Theme.TimeBill.Splash" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="android:windowBackground">#F5ECDD</item>
+        <item name="android:windowBackground">@color/splash_canvas</item>
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowFullscreen">false</item>
         <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="o_mr1">shortEdges</item>
     </style>
 
+    <!-- Kept for existing references: drawer items use the 12dp radius -->
     <style name="ShapeAppearanceOverlay.App.CornerSize10" parent="">
-        <item name="cornerSize">12dp</item>
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/radius_xl</item>
+    </style>
+
+    <style name="ShapeAppearance.App.Dialog" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerSize">@dimen/radius_2xl</item>
     </style>
 </resources>

@@ -5,7 +5,7 @@
     android:id="@+id/editProfileRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/drawer_bg"
+    android:background="@color/canvas"
     tools:context=".EditProfileActivity">
 
     <include
@@ -42,11 +42,7 @@
                 android:id="@+id/cardPersonal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                app:cardBackgroundColor="@color/drawer_surface"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="2dp"
-                app:strokeWidth="0dp">
+                android:layout_marginBottom="12dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -70,7 +66,7 @@
                             android:layout_weight="1"
                             android:fontFamily="sans-serif-medium"
                             android:text="@string/label_personal_info"
-                            android:textColor="@color/header_text"
+                            android:textColor="@color/ink"
                             android:textSize="16sp" />
 
                         <ImageView
@@ -78,7 +74,7 @@
                             android:layout_width="24dp"
                             android:layout_height="24dp"
                             android:src="@drawable/ic_expand_less"
-                            app:tint="@color/label_text" />
+                            app:tint="@color/ink_secondary" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -91,19 +87,12 @@
                         android:visibility="visible">
 
                         <com.google.android.material.textfield.TextInputLayout
-                            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                            style="@style/Widget.TimeBill.TextInput"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginBottom="12dp"
                             android:hint="@string/hint_full_name"
-                            app:boxCornerRadiusBottomEnd="12dp"
-                            app:boxCornerRadiusBottomStart="12dp"
-                            app:boxCornerRadiusTopEnd="12dp"
-                            app:boxCornerRadiusTopStart="12dp"
-                            app:boxStrokeColor="@color/accent_gold"
-                            app:hintTextColor="@color/accent_gold"
-                            app:startIconDrawable="@drawable/ic_person_rounded"
-                            app:startIconTint="@color/label_text">
+                            app:startIconDrawable="@drawable/ic_person_rounded">
 
                             <com.google.android.material.textfield.TextInputEditText
                                 android:id="@+id/etFullName"
@@ -113,19 +102,12 @@
                         </com.google.android.material.textfield.TextInputLayout>
 
                         <com.google.android.material.textfield.TextInputLayout
-                            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                            style="@style/Widget.TimeBill.TextInput"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginBottom="12dp"
                             android:hint="@string/hint_mobile_number"
-                            app:boxCornerRadiusBottomEnd="12dp"
-                            app:boxCornerRadiusBottomStart="12dp"
-                            app:boxCornerRadiusTopEnd="12dp"
-                            app:boxCornerRadiusTopStart="12dp"
-                            app:boxStrokeColor="@color/accent_gold"
-                            app:hintTextColor="@color/accent_gold"
-                            app:startIconDrawable="@drawable/ic_contact_rounded"
-                            app:startIconTint="@color/label_text">
+                            app:startIconDrawable="@drawable/ic_contact_rounded">
 
                             <com.google.android.material.textfield.TextInputEditText
                                 android:id="@+id/etMobile"
@@ -135,18 +117,11 @@
                         </com.google.android.material.textfield.TextInputLayout>
 
                         <com.google.android.material.textfield.TextInputLayout
-                            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                            style="@style/Widget.TimeBill.TextInput"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:hint="@string/hint_email_address"
-                            app:boxCornerRadiusBottomEnd="12dp"
-                            app:boxCornerRadiusBottomStart="12dp"
-                            app:boxCornerRadiusTopEnd="12dp"
-                            app:boxCornerRadiusTopStart="12dp"
-                            app:boxStrokeColor="@color/accent_gold"
-                            app:hintTextColor="@color/accent_gold"
-                            app:startIconDrawable="@drawable/ic_contact_rounded"
-                            app:startIconTint="@color/label_text">
+                            app:startIconDrawable="@drawable/ic_contact_rounded">
 
                             <com.google.android.material.textfield.TextInputEditText
                                 android:id="@+id/etEmail"
@@ -164,11 +139,7 @@
                 android:id="@+id/cardBusiness"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                app:cardBackgroundColor="@color/drawer_surface"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="2dp"
-                app:strokeWidth="0dp">
+                android:layout_marginBottom="12dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -192,7 +163,7 @@
                             android:layout_weight="1"
                             android:fontFamily="sans-serif-medium"
                             android:text="@string/label_business_info"
-                            android:textColor="@color/header_text"
+                            android:textColor="@color/ink"
                             android:textSize="16sp" />
 
                         <ImageView
@@ -200,7 +171,7 @@
                             android:layout_width="24dp"
                             android:layout_height="24dp"
                             android:src="@drawable/ic_expand_more"
-                            app:tint="@color/label_text" />
+                            app:tint="@color/ink_secondary" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -213,18 +184,11 @@
                         android:visibility="gone">
 
                         <com.google.android.material.textfield.TextInputLayout
-                            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                            style="@style/Widget.TimeBill.TextInput"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:hint="@string/hint_business_name"
-                            app:boxCornerRadiusBottomEnd="12dp"
-                            app:boxCornerRadiusBottomStart="12dp"
-                            app:boxCornerRadiusTopEnd="12dp"
-                            app:boxCornerRadiusTopStart="12dp"
-                            app:boxStrokeColor="@color/accent_gold"
-                            app:hintTextColor="@color/accent_gold"
-                            app:startIconDrawable="@drawable/ic_home_rounded"
-                            app:startIconTint="@color/label_text">
+                            app:startIconDrawable="@drawable/ic_home_rounded">
 
                             <com.google.android.material.textfield.TextInputEditText
                                 android:id="@+id/etBusinessName"
@@ -242,11 +206,7 @@
                 android:id="@+id/cardBilling"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                app:cardBackgroundColor="@color/drawer_surface"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="2dp"
-                app:strokeWidth="0dp">
+                android:layout_marginBottom="12dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -270,7 +230,7 @@
                             android:layout_weight="1"
                             android:fontFamily="sans-serif-medium"
                             android:text="@string/label_billing_info"
-                            android:textColor="@color/header_text"
+                            android:textColor="@color/ink"
                             android:textSize="16sp" />
 
                         <ImageView
@@ -278,7 +238,7 @@
                             android:layout_width="24dp"
                             android:layout_height="24dp"
                             android:src="@drawable/ic_expand_more"
-                            app:tint="@color/label_text" />
+                            app:tint="@color/ink_secondary" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -291,19 +251,12 @@
                         android:visibility="gone">
 
                         <com.google.android.material.textfield.TextInputLayout
-                            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                            style="@style/Widget.TimeBill.TextInput"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginBottom="12dp"
                             android:hint="@string/hint_address_line1"
-                            app:boxCornerRadiusBottomEnd="12dp"
-                            app:boxCornerRadiusBottomStart="12dp"
-                            app:boxCornerRadiusTopEnd="12dp"
-                            app:boxCornerRadiusTopStart="12dp"
-                            app:boxStrokeColor="@color/accent_gold"
-                            app:hintTextColor="@color/accent_gold"
-                            app:startIconDrawable="@drawable/ic_home_rounded"
-                            app:startIconTint="@color/label_text">
+                            app:startIconDrawable="@drawable/ic_home_rounded">
 
                             <com.google.android.material.textfield.TextInputEditText
                                 android:id="@+id/etAddress1"
@@ -313,19 +266,12 @@
                         </com.google.android.material.textfield.TextInputLayout>
 
                         <com.google.android.material.textfield.TextInputLayout
-                            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                            style="@style/Widget.TimeBill.TextInput"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginBottom="12dp"
                             android:hint="@string/hint_address_line2"
-                            app:boxCornerRadiusBottomEnd="12dp"
-                            app:boxCornerRadiusBottomStart="12dp"
-                            app:boxCornerRadiusTopEnd="12dp"
-                            app:boxCornerRadiusTopStart="12dp"
-                            app:boxStrokeColor="@color/accent_gold"
-                            app:hintTextColor="@color/accent_gold"
-                            app:startIconDrawable="@drawable/ic_home_rounded"
-                            app:startIconTint="@color/label_text">
+                            app:startIconDrawable="@drawable/ic_home_rounded">
 
                             <com.google.android.material.textfield.TextInputEditText
                                 android:id="@+id/etAddress2"
@@ -335,19 +281,12 @@
                         </com.google.android.material.textfield.TextInputLayout>
 
                         <com.google.android.material.textfield.TextInputLayout
-                            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                            style="@style/Widget.TimeBill.TextInput"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginBottom="12dp"
                             android:hint="@string/hint_city"
-                            app:boxCornerRadiusBottomEnd="12dp"
-                            app:boxCornerRadiusBottomStart="12dp"
-                            app:boxCornerRadiusTopEnd="12dp"
-                            app:boxCornerRadiusTopStart="12dp"
-                            app:boxStrokeColor="@color/accent_gold"
-                            app:hintTextColor="@color/accent_gold"
-                            app:startIconDrawable="@drawable/ic_home_rounded"
-                            app:startIconTint="@color/label_text">
+                            app:startIconDrawable="@drawable/ic_home_rounded">
 
                             <com.google.android.material.textfield.TextInputEditText
                                 android:id="@+id/etCity"
@@ -357,19 +296,12 @@
                         </com.google.android.material.textfield.TextInputLayout>
 
                         <com.google.android.material.textfield.TextInputLayout
-                            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                            style="@style/Widget.TimeBill.TextInput"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginBottom="12dp"
                             android:hint="@string/hint_state"
-                            app:boxCornerRadiusBottomEnd="12dp"
-                            app:boxCornerRadiusBottomStart="12dp"
-                            app:boxCornerRadiusTopEnd="12dp"
-                            app:boxCornerRadiusTopStart="12dp"
-                            app:boxStrokeColor="@color/accent_gold"
-                            app:hintTextColor="@color/accent_gold"
-                            app:startIconDrawable="@drawable/ic_home_rounded"
-                            app:startIconTint="@color/label_text">
+                            app:startIconDrawable="@drawable/ic_home_rounded">
 
                             <com.google.android.material.textfield.TextInputEditText
                                 android:id="@+id/etState"
@@ -379,18 +311,11 @@
                         </com.google.android.material.textfield.TextInputLayout>
 
                         <com.google.android.material.textfield.TextInputLayout
-                            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                            style="@style/Widget.TimeBill.TextInput"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:hint="@string/hint_pin_code"
-                            app:boxCornerRadiusBottomEnd="12dp"
-                            app:boxCornerRadiusBottomStart="12dp"
-                            app:boxCornerRadiusTopEnd="12dp"
-                            app:boxCornerRadiusTopStart="12dp"
-                            app:boxStrokeColor="@color/accent_gold"
-                            app:hintTextColor="@color/accent_gold"
-                            app:startIconDrawable="@drawable/ic_home_rounded"
-                            app:startIconTint="@color/label_text">
+                            app:startIconDrawable="@drawable/ic_home_rounded">
 
                             <com.google.android.material.textfield.TextInputEditText
                                 android:id="@+id/etPinCode"
@@ -409,11 +334,7 @@
                 android:id="@+id/cardTax"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="24dp"
-                app:cardBackgroundColor="@color/drawer_surface"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="2dp"
-                app:strokeWidth="0dp">
+                android:layout_marginBottom="24dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -437,7 +358,7 @@
                             android:layout_weight="1"
                             android:fontFamily="sans-serif-medium"
                             android:text="@string/label_tax_info"
-                            android:textColor="@color/header_text"
+                            android:textColor="@color/ink"
                             android:textSize="16sp" />
 
                         <ImageView
@@ -445,7 +366,7 @@
                             android:layout_width="24dp"
                             android:layout_height="24dp"
                             android:src="@drawable/ic_expand_more"
-                            app:tint="@color/label_text" />
+                            app:tint="@color/ink_secondary" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -458,18 +379,11 @@
                         android:visibility="gone">
 
                         <com.google.android.material.textfield.TextInputLayout
-                            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                            style="@style/Widget.TimeBill.TextInput"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:hint="@string/hint_gst_number"
-                            app:boxCornerRadiusBottomEnd="12dp"
-                            app:boxCornerRadiusBottomStart="12dp"
-                            app:boxCornerRadiusTopEnd="12dp"
-                            app:boxCornerRadiusTopStart="12dp"
-                            app:boxStrokeColor="@color/accent_gold"
-                            app:hintTextColor="@color/accent_gold"
-                            app:startIconDrawable="@drawable/ic_payment_rounded"
-                            app:startIconTint="@color/label_text">
+                            app:startIconDrawable="@drawable/ic_payment_rounded">
 
                             <com.google.android.material.textfield.TextInputEditText
                                 android:id="@+id/etGstNumber"
@@ -485,17 +399,11 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSaveProfile"
-                style="@style/Widget.Material3.Button"
+                style="@style/Widget.TimeBill.Button"
                 android:layout_width="match_parent"
-                android:layout_height="60dp"
+                android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                android:text="@string/action_save_changes"
-                android:textAllCaps="false"
-                android:textColor="@color/white"
-                android:textSize="16sp"
-                app:backgroundTint="@color/accent_gold"
-                app:cornerRadius="16dp"
-                app:rippleColor="#40FFFFFF" />
+                android:text="@string/action_save_changes" />
 
             <!-- Extra space at the bottom to ensure comfortable scrolling -->
             <View
@@ -510,7 +418,7 @@
         android:id="@+id/loadingOverlay"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="#80FFFFFF"
+        android:background="@color/scrim"
         android:clickable="true"
         android:focusable="true"
         android:visibility="gone"
@@ -520,7 +428,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:indeterminateTint="@color/accent_gold" />
+            android:indeterminateTint="@color/primary" />
     </FrameLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

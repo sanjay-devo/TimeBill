@@ -5,7 +5,6 @@ import android.text.Editable
 import android.text.TextWatcher
 import android.view.Gravity
 import android.widget.ArrayAdapter
-import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ListView
@@ -48,13 +47,13 @@ class GlobalSettingsActivity : AppCompatActivity() {
     private fun render() {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(20), dp(16), dp(20), dp(24))
+            setPadding(dp(16), dp(16), dp(16), dp(24))
+            setBackgroundColor(androidx.core.content.ContextCompat.getColor(context, R.color.canvas))
         }
         val title = TextView(this).apply {
             text = getString(R.string.global_settings_title)
-            textSize = 24f
-            setTextColor(0xFF172033.toInt())
-            setPadding(0, dp(8), 0, dp(18))
+            setTextAppearance(R.style.TextAppearance_TimeBill_Headline)
+            setPadding(0, dp(8), 0, dp(16))
         }
         root.addView(title)
         content = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
@@ -65,27 +64,32 @@ class GlobalSettingsActivity : AppCompatActivity() {
         addSetting("timezone", getString(R.string.global_timezone), settings.timeZoneId)
         addSetting("date", getString(R.string.global_date_format), settings.datePattern)
         addSetting("time", getString(R.string.global_time_format), if (settings.use24HourTime) "24-hour" else "12-hour")
-        val save = Button(this).apply {
+        val save = com.google.android.material.button.MaterialButton(this).apply {
             text = getString(R.string.global_save)
             setOnClickListener { saveSettings() }
         }
-        content.addView(save, LinearLayout.LayoutParams(-1, dp(52)).apply { topMargin = dp(20) })
-        setContentView(ScrollView(this).apply { addView(root) })
+        content.addView(save, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(24) })
+        setContentView(ScrollView(this).apply {
+            setBackgroundColor(androidx.core.content.ContextCompat.getColor(context, R.color.canvas))
+            fitsSystemWindows = true
+            addView(root)
+        })
     }
 
     private fun addSetting(key: String, label: String, value: String) {
         val row = TextView(this).apply {
             text = "$label\n$value"
-            textSize = 16f
-            setTextColor(0xFF172033.toInt())
-            setPadding(dp(14), dp(14), dp(14), dp(14))
-            setBackgroundResource(android.R.drawable.list_selector_background)
+            setTextAppearance(R.style.TextAppearance_TimeBill_Body)
+            setLineSpacing(dp(2).toFloat(), 1f)
+            minHeight = dp(48)
+            setPadding(dp(16), dp(12), dp(16), dp(12))
+            setBackgroundResource(R.drawable.bg_list_row)
             isClickable = true
             isFocusable = true
             setOnClickListener { choose(key) }
         }
         rows[key] = row
-        content.addView(row, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(6) })
+        content.addView(row, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(8) })
     }
 
     private fun choose(key: String) {

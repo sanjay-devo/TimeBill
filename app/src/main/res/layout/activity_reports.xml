@@ -12,7 +12,7 @@
         android:id="@+id/reportsRoot"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/drawer_bg">
+        android:background="@color/canvas">
 
         <include
             android:id="@+id/reportsHeader"
@@ -39,8 +39,6 @@
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:layout_margin="8dp"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="0dp"
                 app:layout_constraintDimensionRatio="1:1"
                 app:layout_constraintEnd_toStartOf="@+id/cardAvgEarnings"
                 app:layout_constraintStart_toStartOf="parent"
@@ -59,15 +57,15 @@
                         android:src="@drawable/ic_payment_rounded"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
-                        app:tint="@color/accent_gold" />
+                        app:tint="@color/primary" />
 
                     <TextView
                         android:id="@+id/tvTotalEarningsValue"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="sans-serif-black"
-                        android:textColor="@color/accent_gold"
-                        android:textSize="22sp"
+                        android:fontFamily="sans-serif-medium"
+                        android:textColor="@color/primary"
+                        android:textSize="20sp"
                         app:layout_constraintBottom_toTopOf="@+id/tvTotalEarningsLabel"
                         app:layout_constraintStart_toStartOf="parent"
                         tools:text="₹52,450.50" />
@@ -77,7 +75,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/label_total_earnings_report"
-                        android:textColor="@color/label_text"
+                        android:textColor="@color/ink_secondary"
                         android:textSize="12sp"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toStartOf="parent" />
@@ -90,8 +88,6 @@
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:layout_margin="8dp"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="0dp"
                 app:layout_constraintDimensionRatio="1:1"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@+id/cardTotalEarnings"
@@ -110,15 +106,15 @@
                         android:src="@drawable/ic_payment_rounded"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
-                        app:tint="@color/label_text" />
+                        app:tint="@color/ink_secondary" />
 
                     <TextView
                         android:id="@+id/tvAvgEarningsValue"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="sans-serif-black"
-                        android:textColor="@color/header_text"
-                        android:textSize="22sp"
+                        android:fontFamily="sans-serif-medium"
+                        android:textColor="@color/ink"
+                        android:textSize="20sp"
                         app:layout_constraintBottom_toTopOf="@+id/tvAvgEarningsLabel"
                         app:layout_constraintStart_toStartOf="parent"
                         tools:text="₹415.20" />
@@ -128,7 +124,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/label_avg_hourly"
-                        android:textColor="@color/label_text"
+                        android:textColor="@color/ink_secondary"
                         android:textSize="12sp"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toStartOf="parent" />
@@ -141,8 +137,6 @@
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:layout_margin="8dp"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="0dp"
                 app:layout_constraintDimensionRatio="1:1"
                 app:layout_constraintEnd_toStartOf="@+id/cardTotalSessions"
                 app:layout_constraintStart_toStartOf="parent"
@@ -161,15 +155,15 @@
                         android:src="@drawable/ic_history_rounded"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
-                        app:tint="@color/label_text" />
+                        app:tint="@color/ink_secondary" />
 
                     <TextView
                         android:id="@+id/tvTotalHoursValue"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="sans-serif-black"
-                        android:textColor="@color/header_text"
-                        android:textSize="22sp"
+                        android:fontFamily="sans-serif-medium"
+                        android:textColor="@color/ink"
+                        android:textSize="20sp"
                         app:layout_constraintBottom_toTopOf="@+id/tvTotalHoursLabel"
                         app:layout_constraintStart_toStartOf="parent"
                         tools:text="126h 45m" />
@@ -179,7 +173,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/label_total_hours"
-                        android:textColor="@color/label_text"
+                        android:textColor="@color/ink_secondary"
                         android:textSize="12sp"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toStartOf="parent" />
@@ -192,8 +186,6 @@
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:layout_margin="8dp"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="0dp"
                 app:layout_constraintDimensionRatio="1:1"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@+id/cardTotalHours"
@@ -212,15 +204,15 @@
                         android:src="@drawable/ic_reports_rounded"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
-                        app:tint="@color/label_text" />
+                        app:tint="@color/ink_secondary" />
 
                     <TextView
                         android:id="@+id/tvTotalSessionsValue"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="sans-serif-black"
-                        android:textColor="@color/header_text"
-                        android:textSize="22sp"
+                        android:fontFamily="sans-serif-medium"
+                        android:textColor="@color/ink"
+                        android:textSize="20sp"
                         app:layout_constraintBottom_toTopOf="@+id/tvTotalSessionsLabel"
                         app:layout_constraintStart_toStartOf="parent"
                         tools:text="248" />
@@ -230,7 +222,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/label_total_sessions"
-                        android:textColor="@color/label_text"
+                        android:textColor="@color/ink_secondary"
                         android:textSize="12sp"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toStartOf="parent" />
@@ -244,7 +236,7 @@
             android:id="@+id/progressBar"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:indeterminateTint="@color/accent_gold"
+            android:indeterminateTint="@color/primary"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -269,15 +261,15 @@
                 android:alpha="0.5"
                 android:contentDescription="@string/msg_no_reports"
                 android:src="@drawable/ic_reports_rounded"
-                app:tint="@color/accent_gold" />
+                app:tint="@color/primary" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
-                android:fontFamily="sans-serif-black"
+                android:fontFamily="sans-serif-medium"
                 android:text="@string/msg_no_reports"
-                android:textColor="@color/header_text"
+                android:textColor="@color/ink"
                 android:textSize="20sp" />
 
             <TextView
@@ -286,7 +278,7 @@
                 android:layout_marginTop="8dp"
                 android:gravity="center"
                 android:text="@string/msg_no_reports_desc"
-                android:textColor="@color/label_text"
+                android:textColor="@color/ink_secondary"
                 android:textSize="14sp" />
 
         </LinearLayout>
@@ -298,11 +290,7 @@
         android:layout_width="320dp"
         android:layout_height="match_parent"
         android:layout_gravity="start"
-        android:background="@color/drawer_bg"
         app:headerLayout="@layout/drawer_header"
-        app:itemIconTint="@color/nav_item_color_selector"
-        app:itemTextColor="@color/nav_item_color_selector"
-        app:itemShapeFillColor="@color/nav_item_bg_selector"
         app:itemShapeAppearanceOverlay="@style/ShapeAppearanceOverlay.App.CornerSize10"
         app:menu="@menu/drawer_menu" />
 

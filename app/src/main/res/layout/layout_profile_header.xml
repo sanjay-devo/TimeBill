@@ -4,7 +4,7 @@
     android:id="@+id/headerRoot"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/header_bg">
+    android:background="@color/canvas">
 
     <ImageButton
         android:id="@+id/btnBack"
@@ -27,7 +27,7 @@
         android:layout_height="wrap_content"
         android:fontFamily="sans-serif-medium"
         android:text="@string/title_profile"
-        android:textColor="@color/header_text"
+        android:textColor="@color/ink"
         android:textSize="20sp"
         app:layout_constraintBottom_toTopOf="@id/divider"
         app:layout_constraintEnd_toEndOf="parent"
@@ -36,12 +36,11 @@
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnLogin"
-        style="@style/Widget.Material3.Button.TextButton"
+        style="@style/Widget.TimeBill.Button.Text"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="8dp"
         android:text="@string/action_login"
-        android:textColor="@color/accent_gold"
         app:layout_constraintBottom_toTopOf="@id/divider"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -50,7 +49,7 @@
         android:id="@+id/divider"
         android:layout_width="0dp"
         android:layout_height="1dp"
-        android:background="@color/header_divider"
+        android:background="@color/border"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />

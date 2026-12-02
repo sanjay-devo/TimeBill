@@ -21,7 +21,7 @@ class SplashActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         
         // Enable edge-to-edge with transparent bars.
-        // Using SystemBarStyle.light since the splash background (#F5ECDD) is light.
+        // Using SystemBarStyle.light since the splash artwork and canvas (#FCFCFC) are light.
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)

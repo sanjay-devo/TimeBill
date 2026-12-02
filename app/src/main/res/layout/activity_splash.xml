@@ -4,7 +4,7 @@
     android:id="@+id/splash_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5ECDD"
+    android:background="@color/splash_canvas"
     android:fitsSystemWindows="false">
 
     <ImageView
@@ -21,14 +21,14 @@
 
     <!--
         Premium Circular Loading Indicator
-        Style: 28dp x 28dp, Color #4A231F, Stroke 2.5dp
+        Style: 28dp x 28dp, Color splash_indicator, Stroke 2.5dp
     -->
     <com.google.android.material.progressindicator.CircularProgressIndicator
         android:id="@+id/splash_loader"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:indeterminate="true"
-        app:indicatorColor="#4A231F"
+        app:indicatorColor="@color/splash_indicator"
         app:indicatorSize="35dp"
         app:trackThickness="3.5dp"
         app:layout_constraintBottom_toBottomOf="parent"

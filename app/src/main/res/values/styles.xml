@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Component styles from DESIGN.md: pill buttons, bordered cards, 12dp inputs, no heavy shadows. -->
+<resources>
+
+    <!-- Typography scale (system sans-serif) -->
+    <style name="TextAppearance.TimeBill.Display" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">32sp</item>
+        <item name="android:letterSpacing">-0.025</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <style name="TextAppearance.TimeBill.Headline" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="fontFamily">sans-serif</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <style name="TextAppearance.TimeBill.Title" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <style name="TextAppearance.TimeBill.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <style name="TextAppearance.TimeBill.Body" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="fontFamily">sans-serif</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <style name="TextAppearance.TimeBill.BodySmall" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="fontFamily">sans-serif</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/ink_secondary</item>
+    </style>
+
+    <style name="TextAppearance.TimeBill.Button" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="TextAppearance.TimeBill.Caption" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="fontFamily">sans-serif</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/ink_secondary</item>
+    </style>
+
+    <style name="Widget.TimeBill.TextView" parent="Widget.AppCompat.TextView">
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <!-- Shapes -->
+    <style name="ShapeAppearance.TimeBill.Small" parent="ShapeAppearance.Material3.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/radius_xl</item>
+    </style>
+
+    <style name="ShapeAppearance.TimeBill.Medium" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/radius_2xl</item>
+    </style>
+
+    <style name="ShapeAppearance.TimeBill.Large" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/radius_2xl</item>
+    </style>
+
+    <style name="ShapeAppearance.TimeBill.Pill" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <style name="ShapeAppearance.TimeBill.Sheet" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">@dimen/radius_2xl</item>
+        <item name="cornerSizeTopRight">@dimen/radius_2xl</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
+    <!-- Buttons: primary (filled pill) -->
+    <style name="Widget.TimeBill.Button" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/button_primary_bg</item>
+        <item name="android:textColor">@color/button_primary_text</item>
+        <item name="iconTint">@color/button_primary_text</item>
+        <item name="rippleColor">@color/pressed_overlay</item>
+        <item name="android:textAppearance">@style/TextAppearance.TimeBill.Button</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:minWidth">@dimen/touch_target</item>
+        <item name="android:paddingStart">@dimen/space_xl</item>
+        <item name="android:paddingEnd">@dimen/space_xl</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.TimeBill.Pill</item>
+        <item name="elevation">0dp</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <!-- Secondary: surface with 1dp border -->
+    <style name="Widget.TimeBill.Button.Secondary" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="backgroundTint">@color/surface</item>
+        <item name="android:textColor">@color/button_ink_text</item>
+        <item name="iconTint">@color/button_ink_text</item>
+        <item name="strokeColor">@color/border</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="rippleColor">@color/pressed_overlay</item>
+        <item name="android:textAppearance">@style/TextAppearance.TimeBill.Button</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:paddingStart">@dimen/space_xl</item>
+        <item name="android:paddingEnd">@dimen/space_xl</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.TimeBill.Pill</item>
+    </style>
+
+    <!-- Soft: light grey pill, 44dp -->
+    <style name="Widget.TimeBill.Button.Soft" parent="Widget.Material3.Button.TonalButton">
+        <item name="backgroundTint">@color/secondary</item>
+        <item name="android:textColor">@color/button_ink_text</item>
+        <item name="iconTint">@color/button_ink_text</item>
+        <item name="rippleColor">@color/pressed_overlay</item>
+        <item name="android:textAppearance">@style/TextAppearance.TimeBill.Button</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">@dimen/button_soft_height</item>
+        <item name="android:paddingStart">@dimen/space_lg</item>
+        <item name="android:paddingEnd">@dimen/space_lg</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.TimeBill.Pill</item>
+        <item name="elevation">0dp</item>
+    </style>
+
+    <!-- Danger: destructive actions only -->
+    <style name="Widget.TimeBill.Button.Danger" parent="Widget.TimeBill.Button.Secondary">
+        <item name="android:textColor">@color/danger</item>
+        <item name="iconTint">@color/danger</item>
+    </style>
+
+    <!-- Text button -->
+    <style name="Widget.TimeBill.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textColor">@color/button_ink_text</item>
+        <item name="iconTint">@color/button_ink_text</item>
+        <item name="rippleColor">@color/pressed_overlay</item>
+        <item name="android:textAppearance">@style/TextAppearance.TimeBill.Button</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">@dimen/touch_target</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.TimeBill.Pill</item>
+    </style>
+
+    <style name="Widget.TimeBill.Button.Text.Secondary">
+        <item name="android:textColor">@color/ink_secondary</item>
+    </style>
+
+    <!-- Icon button: transparent, 48dp, circular ripple -->
+    <style name="Widget.TimeBill.IconButton" parent="Widget.AppCompat.ImageButton">
+        <item name="android:background">@drawable/bg_header_btn_ripple</item>
+        <item name="android:minWidth">@dimen/icon_button_size</item>
+        <item name="android:minHeight">@dimen/icon_button_size</item>
+        <item name="android:padding">@dimen/space_md</item>
+        <item name="tint">@color/ink</item>
+    </style>
+
+    <!-- Card: surface, 16dp radius, 1dp border, no shadow -->
+    <style name="Widget.TimeBill.Card" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardBackgroundColor">@color/surface</item>
+        <item name="cardElevation">0dp</item>
+        <item name="cardCornerRadius">@dimen/radius_2xl</item>
+        <item name="strokeColor">@color/border</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="rippleColor">@color/pressed_overlay</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.TimeBill.Medium</item>
+    </style>
+
+    <!-- Input: 12dp radius, 1dp border, ink when focused -->
+    <style name="Widget.TimeBill.TextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxBackgroundColor">@color/surface</item>
+        <item name="boxStrokeColor">@color/input_stroke_selector</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">1.5dp</item>
+        <item name="boxCornerRadiusTopStart">@dimen/radius_xl</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/radius_xl</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/radius_xl</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/radius_xl</item>
+        <item name="hintTextColor">@color/ink</item>
+        <item name="android:textColorHint">@color/ink_secondary</item>
+        <item name="startIconTint">@color/ink_secondary</item>
+        <item name="endIconTint">@color/ink_secondary</item>
+        <item name="prefixTextColor">@color/ink</item>
+        <item name="suffixTextColor">@color/ink_secondary</item>
+        <item name="placeholderTextColor">@color/ink_secondary</item>
+        <item name="helperTextTextColor">@color/ink_secondary</item>
+        <item name="errorTextColor">@color/danger</item>
+        <item name="boxStrokeErrorColor">@color/danger</item>
+        <item name="errorIconTint">@color/danger</item>
+        <item name="materialThemeOverlay">@style/ThemeOverlay.TimeBill.TextInput</item>
+    </style>
+
+    <style name="ThemeOverlay.TimeBill.TextInput" parent="ThemeOverlay.Material3.TextInputEditText.OutlinedBox">
+        <item name="colorControlActivated">@color/ink</item>
+        <item name="colorPrimary">@color/ink</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textColorHighlight">@color/border</item>
+    </style>
+
+    <style name="Widget.TimeBill.TextInput.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="boxBackgroundColor">@color/surface</item>
+        <item name="boxStrokeColor">@color/input_stroke_selector</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">1.5dp</item>
+        <item name="boxCornerRadiusTopStart">@dimen/radius_xl</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/radius_xl</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/radius_xl</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/radius_xl</item>
+        <item name="hintTextColor">@color/ink</item>
+        <item name="android:textColorHint">@color/ink_secondary</item>
+        <item name="startIconTint">@color/ink_secondary</item>
+        <item name="endIconTint">@color/ink_secondary</item>
+        <item name="materialThemeOverlay">@style/ThemeOverlay.TimeBill.TextInput</item>
+    </style>
+
+    <!-- Toolbar / app bar: canvas, 56dp, ink text, no shadow -->
+    <style name="Widget.TimeBill.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@color/canvas</item>
+        <item name="titleTextAppearance">@style/TextAppearance.TimeBill.Title</item>
+        <item name="titleTextColor">@color/ink</item>
+        <item name="subtitleTextColor">@color/ink_secondary</item>
+        <item name="navigationIconTint">@color/ink</item>
+        <item name="android:minHeight">@dimen/toolbar_height</item>
+    </style>
+
+    <style name="Widget.TimeBill.AppBar" parent="Widget.Material3.AppBarLayout">
+        <item name="android:background">@color/canvas</item>
+        <item name="elevation">0dp</item>
+        <item name="liftOnScroll">false</item>
+    </style>
+
+    <!-- FAB: primary pill -->
+    <style name="Widget.TimeBill.Fab" parent="Widget.Material3.FloatingActionButton.Primary">
+        <item name="backgroundTint">@color/primary</item>
+        <item name="tint">@color/on_primary</item>
+        <item name="rippleColor">@color/pressed_overlay</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.TimeBill.Pill</item>
+        <item name="elevation">2dp</item>
+        <item name="pressedTranslationZ">2dp</item>
+        <item name="hoveredFocusedTranslationZ">2dp</item>
+    </style>
+
+    <!-- Bottom navigation: surface, 64dp, ink indicator -->
+    <style name="Widget.TimeBill.BottomNavigation" parent="Widget.Material3.BottomNavigationView">
+        <item name="android:background">@color/surface</item>
+        <item name="backgroundTint">@color/surface</item>
+        <item name="itemIconTint">@color/nav_item_color_selector</item>
+        <item name="itemTextColor">@color/nav_item_color_selector</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.TimeBill.BottomNavigation.Indicator</item>
+        <item name="android:minHeight">@dimen/bottom_navigation_height</item>
+        <item name="elevation">0dp</item>
+    </style>
+
+    <style name="Widget.TimeBill.BottomNavigation.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/secondary</item>
+    </style>
+
+    <!-- Navigation drawer -->
+    <style name="Widget.TimeBill.NavigationView" parent="Widget.Material3.NavigationView">
+        <item name="android:background">@color/canvas</item>
+        <item name="itemIconTint">@color/nav_item_color_selector</item>
+        <item name="itemTextColor">@color/nav_item_color_selector</item>
+        <item name="itemShapeFillColor">@color/nav_item_bg_selector</item>
+        <item name="itemShapeAppearanceOverlay">@style/ShapeAppearanceOverlay.App.CornerSize10</item>
+        <item name="itemTextAppearance">@style/TextAppearance.TimeBill.TitleMedium</item>
+        <item name="drawerLayoutCornerSize">0dp</item>
+    </style>
+
+    <!-- Chip: secondary pill, 36dp -->
+    <style name="Widget.TimeBill.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/chip_bg_selector</item>
+        <item name="android:textColor">@color/chip_text_selector</item>
+        <item name="chipStrokeWidth">0dp</item>
+        <item name="chipMinHeight">@dimen/chip_height</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.TimeBill.Pill</item>
+        <item name="checkedIconTint">@color/on_primary</item>
+    </style>
+
+    <!-- Switch and checkbox -->
+    <style name="Widget.TimeBill.Switch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
+        <item name="thumbTint">@color/switch_thumb_selector</item>
+        <item name="trackTint">@color/switch_track_selector</item>
+        <item name="android:minHeight">@dimen/touch_target</item>
+    </style>
+
+    <style name="Widget.TimeBill.CheckBox" parent="Widget.Material3.CompoundButton.CheckBox">
+        <item name="buttonTint">@color/ink</item>
+        <item name="android:minHeight">@dimen/touch_target</item>
+    </style>
+
+    <style name="Widget.TimeBill.CircularProgress" parent="Widget.Material3.CircularProgressIndicator">
+        <item name="indicatorColor">@color/primary</item>
+        <item name="trackColor">@color/secondary</item>
+    </style>
+
+    <!-- Snackbar: dark surface, 10dp radius -->
+    <style name="Widget.TimeBill.Snackbar" parent="Widget.Material3.Snackbar">
+        <item name="backgroundTint">@color/dark_surface</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.TimeBill.Snackbar</item>
+    </style>
+
+    <style name="ShapeAppearance.TimeBill.Snackbar" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/radius_lg</item>
+    </style>
+
+    <style name="Widget.TimeBill.Snackbar.Text" parent="Widget.Material3.Snackbar.TextView">
+        <item name="android:textColor">@color/dark_ink</item>
+    </style>
+
+    <style name="Widget.TimeBill.Snackbar.Button" parent="Widget.Material3.Button.TextButton.Snackbar">
+        <item name="android:textColor">@color/dark_ink</item>
+    </style>
+
+    <!-- Bottom sheet -->
+    <style name="Widget.TimeBill.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@color/surface</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.TimeBill.Sheet</item>
+    </style>
+
+    <!-- Popup menus -->
+    <style name="Widget.TimeBill.PopupMenu" parent="Widget.Material3.PopupMenu">
+        <item name="android:popupBackground">@drawable/bg_popup</item>
+    </style>
+
+    <style name="Widget.TimeBill.PopupMenu.ListPopupWindow" parent="Widget.Material3.PopupMenu.ListPopupWindow">
+        <item name="android:popupBackground">@drawable/bg_popup</item>
+    </style>
+
+    <!-- Reusable text styles for layouts -->
+    <style name="TimeBill.Text.Title" parent="">
+        <item name="android:textAppearance">@style/TextAppearance.TimeBill.Title</item>
+    </style>
+
+    <style name="TimeBill.Text.Section" parent="">
+        <item name="android:textAppearance">@style/TextAppearance.TimeBill.Caption</item>
+        <item name="android:textColor">@color/ink_secondary</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+</resources>

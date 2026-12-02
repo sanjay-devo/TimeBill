@@ -12,7 +12,7 @@
         android:id="@+id/historyRoot"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/white">
+        android:background="@color/canvas">
 
         <include
             android:id="@+id/historyHeader"
@@ -72,11 +72,7 @@
         android:layout_width="320dp"
         android:layout_height="match_parent"
         android:layout_gravity="start"
-        android:background="@color/drawer_bg"
         app:headerLayout="@layout/drawer_header"
-        app:itemIconTint="@color/nav_item_color_selector"
-        app:itemTextColor="@color/nav_item_color_selector"
-        app:itemShapeFillColor="@color/nav_item_bg_selector"
         app:itemShapeAppearanceOverlay="@style/ShapeAppearanceOverlay.App.CornerSize10"
         app:menu="@menu/drawer_menu" />
 

@@ -26,7 +26,7 @@
         android:layout_marginTop="16dp"
         android:fontFamily="sans-serif-medium"
         android:text="@string/label_start_tracking"
-        android:textColor="@color/header_text"
+        android:textColor="@color/ink"
         android:textSize="16sp" />
 
     <!-- Timer Section -->
@@ -35,11 +35,12 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="32dp"
-        android:fontFamily="monospace"
+        android:fontFamily="sans-serif-medium"
+        android:fontFeatureSettings="tnum"
+        android:letterSpacing="-0.02"
         android:text="@string/default_timer"
-        android:textColor="@color/header_text"
-        android:textSize="56sp"
-        android:textStyle="bold" />
+        android:textColor="@color/ink"
+        android:textSize="56sp" />
 
     <!-- Live Earnings -->
     <TextView
@@ -49,13 +50,13 @@
         android:layout_marginTop="8dp"
         android:fontFamily="sans-serif-medium"
         android:text="@string/default_earnings"
-        android:textColor="@color/accent_gold"
+        android:textColor="@color/primary"
         android:textSize="20sp" />
 
     <!-- Input Fields Section -->
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/tilClientName"
-        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        style="@style/Widget.TimeBill.TextInput"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
@@ -64,10 +65,8 @@
         android:hint="@string/label_client_name"
         app:placeholderText="@string/hint_client_name"
         app:startIconDrawable="@drawable/ic_person_rounded"
-        app:startIconTint="@color/label_text"
         app:endIconMode="custom"
-        app:endIconDrawable="@drawable/ic_expand_more"
-        app:endIconTint="@color/accent_gold">
+        app:endIconDrawable="@drawable/ic_expand_more">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etClientName"
@@ -80,7 +79,7 @@
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/tilHourlyRate"
-        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        style="@style/Widget.TimeBill.TextInput"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
@@ -89,9 +88,7 @@
         android:hint="@string/label_hourly_rate"
         app:placeholderText="@string/hint_hourly_rate"
         app:prefixText="@string/prefix_currency"
-        app:prefixTextColor="@color/header_text"
-        app:startIconDrawable="@drawable/ic_payment_rounded"
-        app:startIconTint="@color/label_text">
+        app:startIconDrawable="@drawable/ic_payment_rounded">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etHourlyRate"

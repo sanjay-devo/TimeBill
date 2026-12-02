@@ -1,13 +1,49 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    TimeBill design tokens, following DESIGN.md (ChatGPT-style monochrome system).
+    Light values live here; dark values override them in values-night/colors.xml.
+-->
 <resources>
+    <!-- Core palette -->
+    <color name="primary">#0D0D0D</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="canvas">#FCFCFC</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="secondary">#F3F3F3</color>
+    <color name="ink">#0D0D0D</color>
+    <color name="ink_secondary">#5D5D5D</color>
+    <color name="ink_disabled">#B4B4B4</color>
+    <color name="border">#E8E8E8</color>
+    <color name="pressed_overlay">#140D0D0D</color>
+    <color name="scrim">#B3FCFCFC</color>
+
+    <!-- Semantic colors: status and feedback only -->
+    <color name="info">#0285FF</color>
+    <color name="success">#00A240</color>
+    <color name="danger">#E02E2A</color>
+    <color name="warning">#E25507</color>
+
+    <!-- Fixed dark tokens (snackbar, dark theme reference) -->
+    <color name="dark_canvas">#000000</color>
+    <color name="dark_surface">#212121</color>
+    <color name="dark_ink">#FFFFFF</color>
+    <color name="dark_ink_secondary">#CDCDCD</color>
+    <color name="dark_control">#414141</color>
+
+    <!-- Splash always sits on a light artwork -->
+    <color name="splash_canvas">#FCFCFC</color>
+    <color name="splash_indicator">#0D0D0D</color>
+
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="header_bg">#F8F4EF</color>
-    <color name="header_divider">#E4D8C8</color>
-    <color name="header_text">#2E1A17</color>
-    <color name="label_text">#7A6A63</color>
-    <color name="accent_gold">#D4AE7A</color>
-    <color name="drawer_header_bg">#4A231F</color>
-    <color name="drawer_bg">#F5ECDD</color>
-    <color name="drawer_surface">#F8F4EF</color>
+
+    <!-- Legacy names kept as aliases of the new tokens -->
+    <color name="header_bg">@color/canvas</color>
+    <color name="header_divider">@color/border</color>
+    <color name="header_text">@color/ink</color>
+    <color name="label_text">@color/ink_secondary</color>
+    <color name="accent_gold">@color/primary</color>
+    <color name="drawer_header_bg">@color/canvas</color>
+    <color name="drawer_bg">@color/canvas</color>
+    <color name="drawer_surface">@color/surface</color>
 </resources>

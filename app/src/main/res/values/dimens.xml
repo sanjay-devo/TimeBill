@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spacing, radius and control sizes from DESIGN.md -->
+<resources>
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="space_sm">8dp</dimen>
+    <dimen name="space_md">12dp</dimen>
+    <dimen name="space_lg">16dp</dimen>
+    <dimen name="space_xl">20dp</dimen>
+    <dimen name="space_2xl">24dp</dimen>
+    <dimen name="space_3xl">32dp</dimen>
+    <dimen name="space_4xl">40dp</dimen>
+    <dimen name="space_5xl">48dp</dimen>
+
+    <dimen name="radius_xs">4dp</dimen>
+    <dimen name="radius_sm">6dp</dimen>
+    <dimen name="radius_md">8dp</dimen>
+    <dimen name="radius_lg">10dp</dimen>
+    <dimen name="radius_xl">12dp</dimen>
+    <dimen name="radius_2xl">16dp</dimen>
+    <dimen name="radius_3xl">20dp</dimen>
+    <dimen name="radius_4xl">24dp</dimen>
+
+    <dimen name="touch_target">48dp</dimen>
+    <dimen name="button_height">48dp</dimen>
+    <dimen name="button_soft_height">44dp</dimen>
+    <dimen name="input_height">48dp</dimen>
+    <dimen name="icon_button_size">48dp</dimen>
+    <dimen name="toolbar_height">56dp</dimen>
+    <dimen name="bottom_navigation_height">64dp</dimen>
+    <dimen name="chip_height">36dp</dimen>
+    <dimen name="icon_size">24dp</dimen>
+    <dimen name="screen_padding">16dp</dimen>
+    <dimen name="divider_height">1dp</dimen>
+</resources>

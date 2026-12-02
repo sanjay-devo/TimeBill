@@ -5,14 +5,14 @@
     android:id="@+id/addEditClientRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/drawer_bg"
+    android:background="@color/canvas"
     tools:context=".AddEditClientActivity">
 
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/appBarLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/header_bg"
+        android:background="@color/canvas"
         app:layout_constraintTop_toTopOf="parent">
 
         <com.google.android.material.appbar.MaterialToolbar
@@ -21,7 +21,7 @@
             android:layout_height="?attr/actionBarSize"
             app:navigationIcon="@drawable/ic_arrow_back_rounded"
             app:title="@string/title_add_client"
-            app:titleTextColor="@color/header_text" />
+            app:titleTextColor="@color/ink" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -39,13 +39,11 @@
             android:padding="16dp">
 
             <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                style="@style/Widget.TimeBill.TextInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                android:hint="@string/label_client_name"
-                app:boxStrokeColor="@color/accent_gold"
-                app:hintTextColor="@color/accent_gold">
+                android:hint="@string/label_client_name">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etClientName"
@@ -55,13 +53,11 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                style="@style/Widget.TimeBill.TextInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                android:hint="@string/hint_mobile_number"
-                app:boxStrokeColor="@color/accent_gold"
-                app:hintTextColor="@color/accent_gold">
+                android:hint="@string/hint_mobile_number">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etMobile"
@@ -72,13 +68,11 @@
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilEmail"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                style="@style/Widget.TimeBill.TextInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                android:hint="@string/hint_email_address"
-                app:boxStrokeColor="@color/accent_gold"
-                app:hintTextColor="@color/accent_gold">
+                android:hint="@string/hint_email_address">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etEmail"
@@ -88,13 +82,11 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                style="@style/Widget.TimeBill.TextInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                android:hint="@string/hint_full_address"
-                app:boxStrokeColor="@color/accent_gold"
-                app:hintTextColor="@color/accent_gold">
+                android:hint="@string/hint_full_address">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etAddress"
@@ -106,7 +98,7 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                style="@style/Widget.TimeBill.TextInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
@@ -120,7 +112,7 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                style="@style/Widget.TimeBill.TextInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
@@ -134,7 +126,7 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                style="@style/Widget.TimeBill.TextInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
@@ -147,7 +139,7 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                style="@style/Widget.TimeBill.TextInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
@@ -160,7 +152,7 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                style="@style/Widget.TimeBill.TextInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
@@ -181,14 +173,13 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnDeleteClient"
-                style="@style/Widget.Material3.Button.TonalButton"
+                style="@style/Widget.TimeBill.Button.Soft"
                 android:layout_width="match_parent"
-                android:layout_height="60dp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:text="@string/action_delete_client"
-                android:textColor="#D32F2F"
+                android:textColor="@color/danger"
                 android:visibility="gone"
-                app:cornerRadius="16dp"
                 tools:visibility="visible" />
 
         </LinearLayout>
@@ -196,16 +187,11 @@
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnSaveClient"
-        style="@style/Widget.Material3.Button"
+        style="@style/Widget.TimeBill.Button"
         android:layout_width="match_parent"
-        android:layout_height="60dp"
+        android:layout_height="wrap_content"
         android:layout_margin="16dp"
         android:text="@string/action_save_client"
-        android:textAllCaps="false"
-        android:textColor="@color/white"
-        android:textSize="16sp"
-        app:backgroundTint="@color/accent_gold"
-        app:cornerRadius="16dp"
         app:layout_constraintBottom_toBottomOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

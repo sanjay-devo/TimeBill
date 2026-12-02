@@ -30,7 +30,8 @@ class EditProfileActivity : AppCompatActivity() {
         enableEdgeToEdge()
         
         // Ensure the content doesn't draw behind the navigation bar/keyboard improperly
-        WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars = true
+        WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars =
+            (resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) != android.content.res.Configuration.UI_MODE_NIGHT_YES
 
         binding = ActivityEditProfileBinding.inflate(layoutInflater)
         setContentView(binding.root)

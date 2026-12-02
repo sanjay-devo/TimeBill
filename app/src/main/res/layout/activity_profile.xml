@@ -5,7 +5,7 @@
     android:id="@+id/profileRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/drawer_bg"
+    android:background="@color/canvas"
     tools:context=".ProfileActivity">
 
     <include
@@ -37,11 +37,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                app:cardBackgroundColor="@color/drawer_surface"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="2dp"
-                app:rippleColor="@android:color/transparent"
-                app:strokeWidth="0dp">
+                app:rippleColor="@android:color/transparent">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -63,7 +59,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="sans-serif-medium"
                         android:text="@string/label_guest_user"
-                        android:textColor="@color/header_text"
+                        android:textColor="@color/ink"
                         android:textSize="20sp" />
 
                     <TextView
@@ -72,7 +68,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:fontFamily="sans-serif"
-                        android:textColor="@color/label_text"
+                        android:textColor="@color/ink_secondary"
                         android:textSize="14sp"
                         tools:text="+91 6232421011" />
 
@@ -82,7 +78,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:fontFamily="sans-serif"
-                        android:textColor="@color/label_text"
+                        android:textColor="@color/ink_secondary"
                         android:textSize="14sp"
                         android:visibility="gone"
                         tools:text="sanjayvaishya.dev@gmail.com"
@@ -95,45 +91,28 @@
             <!-- Edit Profile Button -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnEditProfile"
-                style="@style/Widget.Material3.Button"
+                style="@style/Widget.TimeBill.Button"
                 android:layout_width="match_parent"
-                android:layout_height="60dp"
+                android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
-                android:text="@string/action_edit_profile"
-                android:textAllCaps="false"
-                android:textColor="@color/white"
-                android:textSize="16sp"
-                app:backgroundTint="@color/accent_gold"
-                app:cornerRadius="16dp"
-                app:rippleColor="#40FFFFFF" />
+                android:text="@string/action_edit_profile" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnGlobalSettings"
-                style="@style/Widget.Material3.Button"
+                style="@style/Widget.TimeBill.Button.Secondary"
                 android:layout_width="match_parent"
-                android:layout_height="60dp"
+                android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
-                android:text="@string/global_settings_title"
-                android:textAllCaps="false"
-                android:textColor="@color/white"
-                android:textSize="16sp"
-                app:backgroundTint="@color/accent_gold"
-                app:cornerRadius="16dp" />
+                android:text="@string/global_settings_title" />
 
             <!-- Clients Button -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnClients"
-                style="@style/Widget.Material3.Button"
+                style="@style/Widget.TimeBill.Button.Secondary"
                 android:layout_width="match_parent"
-                android:layout_height="60dp"
+                android:layout_height="wrap_content"
                 android:layout_marginBottom="24dp"
-                android:text="@string/action_clients"
-                android:textAllCaps="false"
-                android:textColor="@color/white"
-                android:textSize="16sp"
-                app:backgroundTint="@color/accent_gold"
-                app:cornerRadius="16dp"
-                app:rippleColor="#40FFFFFF" />
+                android:text="@string/action_clients" />
 
             <!-- Data Management Card -->
             <TextView
@@ -143,17 +122,13 @@
                 android:layout_marginBottom="8dp"
                 android:fontFamily="sans-serif-medium"
                 android:text="@string/label_data_management"
-                android:textColor="@color/label_text"
+                android:textColor="@color/ink_secondary"
                 android:textSize="14sp"
-                android:textAllCaps="true" />
+                android:textAllCaps="false" />
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/drawer_surface"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="2dp"
-                app:strokeWidth="0dp">
+                android:layout_height="wrap_content">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -176,7 +151,7 @@
                             android:layout_width="24dp"
                             android:layout_height="24dp"
                             android:src="@drawable/ic_delete_rounded"
-                            app:tint="#D32F2F" />
+                            app:tint="@color/danger" />
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -184,7 +159,7 @@
                             android:layout_marginStart="16dp"
                             android:fontFamily="sans-serif-medium"
                             android:text="@string/action_delete_all_data"
-                            android:textColor="#D32F2F"
+                            android:textColor="@color/danger"
                             android:textSize="16sp" />
 
                     </LinearLayout>
@@ -193,7 +168,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
                         android:layout_marginStart="56dp"
-                        android:background="@color/header_divider" />
+                        android:background="@color/border" />
 
                     <!-- Delete Guest Account -->
                     <LinearLayout
@@ -211,7 +186,7 @@
                             android:layout_width="24dp"
                             android:layout_height="24dp"
                             android:src="@drawable/ic_delete_rounded"
-                            app:tint="#D32F2F" />
+                            app:tint="@color/danger" />
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -219,7 +194,7 @@
                             android:layout_marginStart="16dp"
                             android:fontFamily="sans-serif-medium"
                             android:text="@string/action_delete_guest_account"
-                            android:textColor="#D32F2F"
+                            android:textColor="@color/danger"
                             android:textSize="16sp" />
 
                     </LinearLayout>
@@ -236,7 +211,7 @@
         android:id="@+id/loadingOverlay"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="#80FFFFFF"
+        android:background="@color/scrim"
         android:clickable="true"
         android:focusable="true"
         android:visibility="gone"
@@ -246,7 +221,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:indeterminateTint="@color/accent_gold" />
+            android:indeterminateTint="@color/primary" />
     </FrameLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

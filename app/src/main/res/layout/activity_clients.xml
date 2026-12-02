@@ -5,14 +5,14 @@
     android:id="@+id/clientsRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/drawer_bg"
+    android:background="@color/canvas"
     tools:context=".ClientsActivity">
 
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/appBarLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/header_bg">
+        android:background="@color/canvas">
 
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
@@ -20,7 +20,7 @@
             android:layout_height="?attr/actionBarSize"
             app:navigationIcon="@drawable/ic_arrow_back_rounded"
             app:title="@string/title_clients"
-            app:titleTextColor="@color/header_text" />
+            app:titleTextColor="@color/ink" />
 
         <androidx.appcompat.widget.SearchView
             android:id="@+id/searchView"
@@ -67,7 +67,7 @@
                     android:layout_width="80dp"
                     android:layout_height="80dp"
                     android:src="@drawable/ic_person_rounded"
-                    app:tint="@color/label_text" />
+                    app:tint="@color/ink_secondary" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -75,7 +75,7 @@
                     android:layout_marginTop="16dp"
                     android:fontFamily="sans-serif-medium"
                     android:text="@string/title_no_clients"
-                    android:textColor="@color/header_text"
+                    android:textColor="@color/ink"
                     android:textSize="20sp" />
 
                 <TextView
@@ -84,7 +84,7 @@
                     android:layout_marginTop="8dp"
                     android:gravity="center"
                     android:text="@string/subtitle_no_clients"
-                    android:textColor="@color/label_text"
+                    android:textColor="@color/ink_secondary"
                     android:textSize="14sp" />
 
             </LinearLayout>
@@ -99,8 +99,6 @@
         android:layout_gravity="bottom|end"
         android:layout_margin="16dp"
         android:contentDescription="@string/title_add_client"
-        android:src="@drawable/ic_add_rounded"
-        app:backgroundTint="@color/accent_gold"
-        app:tint="@color/white" />
+        android:src="@drawable/ic_add_rounded" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
