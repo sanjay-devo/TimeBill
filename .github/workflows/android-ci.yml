@@ -28,5 +28,21 @@ jobs:
         run: |
           grep -Fq 'https://timebill.indiacybercafe.com/api/send-email.php' app/src/main/java/com/timebill/stopwatch/repository/EmailRepository.kt
           grep -Fq 'timebill-icc-default-rtdb.firebaseio.com' app/google-services.json
+          grep -Fq '"invoice_no"' app/src/main/java/com/timebill/stopwatch/repository/EmailRepository.kt
+          grep -Fq '"client_name"' app/src/main/java/com/timebill/stopwatch/repository/EmailRepository.kt
+          grep -Fq '"client_email"' app/src/main/java/com/timebill/stopwatch/repository/EmailRepository.kt
+          grep -Fq '"work_name"' app/src/main/java/com/timebill/stopwatch/repository/EmailRepository.kt
+          grep -Fq '"status"' app/src/main/java/com/timebill/stopwatch/repository/EmailRepository.kt
+          grep -Fq '"duration"' app/src/main/java/com/timebill/stopwatch/repository/EmailRepository.kt
+          grep -Fq '"rate"' app/src/main/java/com/timebill/stopwatch/repository/EmailRepository.kt
+          grep -Fq '"amount"' app/src/main/java/com/timebill/stopwatch/repository/EmailRepository.kt
+          grep -Fq '"subtotal"' app/src/main/java/com/timebill/stopwatch/repository/EmailRepository.kt
+          grep -Fq '"tax"' app/src/main/java/com/timebill/stopwatch/repository/EmailRepository.kt
+          grep -Fq '"total"' app/src/main/java/com/timebill/stopwatch/repository/EmailRepository.kt
+          grep -Fq '"generated_date"' app/src/main/java/com/timebill/stopwatch/repository/EmailRepository.kt
+          grep -Fq '"generated_time"' app/src/main/java/com/timebill/stopwatch/repository/EmailRepository.kt
+          grep -Fq '"business_name"' app/src/main/java/com/timebill/stopwatch/repository/EmailRepository.kt
+          grep -Fq '"business_email"' app/src/main/java/com/timebill/stopwatch/repository/EmailRepository.kt
+          grep -Fq '"invoice_pdf"' app/src/main/java/com/timebill/stopwatch/repository/EmailRepository.kt
       - name: Run unit tests
         run: ./gradlew --no-daemon testDebugUnitTest
