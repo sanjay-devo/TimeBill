@@ -362,7 +362,7 @@ class SessionDetailsActivity : AppCompatActivity() {
 
         // Always generate a fresh PDF to ensure latest date/time
         try {
-            val pdfDocument = PdfUtils.createPdfDocument(updatedSession, profile)
+            val pdfDocument = PdfUtils.createPdfDocument(updatedSession, profile, PreferenceManager(this).getGlobalSettings())
             FileOutputStream(pdfFile).use { pdfDocument.writeTo(it) }
             pdfDocument.close()
         } catch (e: Exception) {

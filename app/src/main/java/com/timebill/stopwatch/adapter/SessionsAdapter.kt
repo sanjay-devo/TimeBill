@@ -9,6 +9,7 @@ import com.timebill.stopwatch.databinding.ItemSessionBinding
 import com.timebill.stopwatch.model.Session
 import com.timebill.stopwatch.utils.CurrencyManager
 import com.timebill.stopwatch.utils.LocaleManager
+import com.timebill.stopwatch.utils.PreferenceManager
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -35,7 +36,8 @@ class SessionsAdapter(
             binding.tvItemClient.text = if (session.clientName.isNullOrEmpty()) "Unnamed Client" else session.clientName
             binding.tvItemEarnings.text = CurrencyManager.format(session.earnings ?: 0.0, session.currencyCode ?: "INR")
             binding.tvItemDuration.text = formatDuration(session.durationMillis ?: 0L)
-            binding.tvItemDate.text = LocaleManager.formatDateTime(session.timestamp ?: 0L)
+            val regional = PreferenceManager(binding.root.context).getGlobalSettings()
+            binding.tvItemDate.text = LocaleManager.formatDateTime(session.timestamp ?: 0L, regional.datePattern, regional.use24HourTime, regional.languageTag, regional.timeZoneId)
             
             binding.btnDelete.setOnClickListener {
                 session.id?.let { onDelete(it) }

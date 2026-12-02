@@ -207,4 +207,15 @@
     <string name="msg_delete_session_confirm">Are you sure you want to delete this session?</string>
 
     <string name="msg_pdf_saved">Invoice saved to Downloads folder</string>
+    <string name="global_settings_title">Global Settings</string>
+    <string name="global_country">Country / Region</string>
+    <string name="global_currency">Default Billing Currency</string>
+    <string name="global_language">Language</string>
+    <string name="global_timezone">Time Zone</string>
+    <string name="global_date_format">Date Format</string>
+    <string name="global_time_format">Time Format</string>
+    <string name="global_search_hint">Search options</string>
+    <string name="global_save">Save Settings</string>
+    <string name="global_saved">Global settings saved and synced.</string>
+    <string name="global_save_failed">Settings saved locally; cloud sync failed: %1$s</string>
 </resources>

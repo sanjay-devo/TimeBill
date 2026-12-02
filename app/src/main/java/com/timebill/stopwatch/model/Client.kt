@@ -9,6 +9,12 @@ data class Client(
     val mobile: String? = "",
     val email: String? = "",
     val address: String? = "",
+    val countryCode: String? = "",
+    val currencyCode: String? = null,
+    val hourlyRate: Double? = null,
+    val taxName: String? = "",
+    val taxRatePercent: Double? = null,
+    val taxInclusive: Boolean? = false,
     val createdAt: Long? = System.currentTimeMillis(),
     val updatedAt: Long? = System.currentTimeMillis()
 )

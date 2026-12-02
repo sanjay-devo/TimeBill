@@ -76,8 +76,11 @@ class FirebaseRepository(private val guestId: String) {
         database.removeValue().await()
     }
 
-    suspend fun saveDefaultHourlyRate(rate: Double) {
-        database.child("profile").child("defaultHourlyRate").setValue(rate).await()
+    suspend fun saveDefaultHourlyRate(rate: Double, currencyCode: String = "INR") {
+        database.child("profile").updateChildren(mapOf(
+            "defaultHourlyRate" to rate,
+            "defaultHourlyRateCurrencyCode" to currencyCode
+        )).await()
     }
 
     fun getDefaultHourlyRate(): Flow<Double?> = callbackFlow {
@@ -139,6 +142,12 @@ class FirebaseRepository(private val guestId: String) {
             updates["mobile"] = client.mobile
             updates["email"] = client.email
             updates["address"] = client.address
+            updates["countryCode"] = client.countryCode
+            updates["currencyCode"] = client.currencyCode
+            updates["hourlyRate"] = client.hourlyRate
+            updates["taxName"] = client.taxName
+            updates["taxRatePercent"] = client.taxRatePercent
+            updates["taxInclusive"] = client.taxInclusive
             updates["updatedAt"] = System.currentTimeMillis()
             ref.updateChildren(updates).await()
         }

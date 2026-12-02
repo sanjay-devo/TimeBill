@@ -107,6 +107,19 @@
                 app:cornerRadius="16dp"
                 app:rippleColor="#40FFFFFF" />
 
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnGlobalSettings"
+                style="@style/Widget.Material3.Button"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:layout_marginBottom="12dp"
+                android:text="@string/global_settings_title"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                app:backgroundTint="@color/accent_gold"
+                app:cornerRadius="16dp" />
+
             <!-- Clients Button -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnClients"

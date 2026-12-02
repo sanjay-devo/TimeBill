@@ -16,7 +16,6 @@ import java.util.Locale
 
 class EmailRepository {
     private val client = OkHttpClient()
-    private val apiKey = "TB_7f9K@2xP!TimeBill#2026"
     private val apiUrl = "https://timebill.indiacybercafe.com/api/send-email.php"
     private val TAG = "EmailRepository"
 
@@ -41,7 +40,8 @@ class EmailRepository {
                 .addFormDataPart("work_name", session.workName ?: "")
                 .addFormDataPart("invoice_no", invoiceNo)
                 .addFormDataPart("invoice_date", formattedDate)
-                .addFormDataPart("total_amount", String.format(Locale.getDefault(), "%.2f", session.earnings ?: 0.0))
+                .addFormDataPart("total_amount", String.format(Locale.getDefault(), "%.2f", session.totalAmount ?: session.earnings ?: 0.0))
+                .addFormDataPart("currency_code", session.currencyCode ?: "INR")
                 
                 // Business Details
                 .addFormDataPart("business_name", businessName)
@@ -56,8 +56,9 @@ class EmailRepository {
                 .addFormDataPart("rate", String.format(Locale.getDefault(), "%.2f", session.hourlyRate ?: 0.0))
                 .addFormDataPart("amount", String.format(Locale.getDefault(), "%.2f", session.earnings ?: 0.0))
                 .addFormDataPart("subtotal", String.format(Locale.getDefault(), "%.2f", session.earnings ?: 0.0))
-                .addFormDataPart("tax", "0.00")
-                .addFormDataPart("total", String.format(Locale.getDefault(), "%.2f", session.earnings ?: 0.0))
+                .addFormDataPart("tax", String.format(Locale.getDefault(), "%.2f", session.taxAmount ?: 0.0))
+                .addFormDataPart("discount", String.format(Locale.getDefault(), "%.2f", session.discountAmount ?: 0.0))
+                .addFormDataPart("total", String.format(Locale.getDefault(), "%.2f", session.totalAmount ?: session.earnings ?: 0.0))
                 .addFormDataPart("generated_date", formattedDate)
                 .addFormDataPart("generated_time", formattedTime)
                 .addFormDataPart("business_phone", profile.mobile ?: "")
@@ -87,7 +88,6 @@ class EmailRepository {
 
             val request = Request.Builder()
                 .url(apiUrl)
-                .addHeader("X-API-Key", apiKey)
                 .post(requestBody)
                 .build()
 

@@ -6,6 +6,7 @@ import android.graphics.Typeface
 import android.graphics.pdf.PdfDocument
 import com.timebill.stopwatch.model.Session
 import com.timebill.stopwatch.model.UserProfile
+import com.timebill.stopwatch.model.GlobalSettings
 import com.timebill.stopwatch.utils.CurrencyManager
 import com.timebill.stopwatch.utils.LocaleManager
 import java.text.SimpleDateFormat
@@ -13,7 +14,7 @@ import java.util.*
 
 object PdfUtils {
 
-    fun createPdfDocument(session: Session, profile: UserProfile): PdfDocument {
+    fun createPdfDocument(session: Session, profile: UserProfile, settings: GlobalSettings = GlobalSettings()): PdfDocument {
         val pdfDocument = PdfDocument()
         val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create()
         val page = pdfDocument.startPage(pageInfo)

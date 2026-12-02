@@ -109,6 +109,7 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         binding.navigationView.setCheckedItem(R.id.nav_home)
+        if (::viewModel.isInitialized) viewModel.setCurrencyCode(PreferenceManager(this).getGlobalSettings().currencyCode)
     }
 
     private fun setupViewModel() {
@@ -116,7 +117,7 @@ class MainActivity : AppCompatActivity() {
         val repository = FirebaseRepository(guestId)
         val factory = ViewModelFactory(repository)
         viewModel = ViewModelProvider(this, factory)[StopwatchViewModel::class.java]
-        viewModel.setCurrencyCode(CurrencyManager.defaultCurrencyCode())
+        viewModel.setCurrencyCode(PreferenceManager(this).getGlobalSettings().currencyCode)
         clientsViewModel = ViewModelProvider(this, factory)[ClientsViewModel::class.java]
     }
 
@@ -241,7 +242,7 @@ class MainActivity : AppCompatActivity() {
 
         binding.homeHero.etHourlyRate.setOnFocusChangeListener { _, hasFocus ->
             if (hasFocus) {
-                binding.homeHero.tilHourlyRate.prefixText = getString(R.string.prefix_currency)
+                binding.homeHero.tilHourlyRate.prefixText = CurrencyManager.symbol(PreferenceManager(this).getGlobalSettings().currencyCode)
             } else {
                 val text = binding.homeHero.etHourlyRate.text.toString()
                 val rate = parseRate(text)

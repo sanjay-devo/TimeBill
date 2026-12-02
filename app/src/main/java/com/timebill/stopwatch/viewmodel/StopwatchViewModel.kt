@@ -165,7 +165,10 @@ class StopwatchViewModel(private val repository: FirebaseRepository) : ViewModel
     }
 
     fun setCurrencyCode(code: String) {
-        currencyCode = runCatching { java.util.Currency.getInstance(code.uppercase(Locale.ROOT)).currencyCode }.getOrDefault(CurrencyManager.defaultCurrencyCode())
+        // A running or paused session keeps the currency captured at start.
+        if (_isRunning.value) return
+        currencyCode = runCatching { java.util.Currency.getInstance(code.uppercase(Locale.ROOT)).currencyCode }
+            .getOrDefault(CurrencyManager.defaultCurrencyCode())
         _earningsText.value = CurrencyManager.format(0.0, currencyCode)
     }
 

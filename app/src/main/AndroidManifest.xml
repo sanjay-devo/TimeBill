@@ -46,6 +46,10 @@
             android:exported="false"
             android:theme="@style/Theme.TimeBill" />
         <activity
+            android:name=".GlobalSettingsActivity"
+            android:exported="false"
+            android:theme="@style/Theme.TimeBill" />
+        <activity
             android:name=".EditProfileActivity"
             android:exported="false"
             android:theme="@style/Theme.TimeBill"
