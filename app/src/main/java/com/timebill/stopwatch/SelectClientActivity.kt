@@ -65,6 +65,9 @@ class SelectClientActivity : AppCompatActivity() {
             onSelect = { client ->
                 val resultIntent = Intent()
                 resultIntent.putExtra("SELECTED_CLIENT_NAME", client.clientName)
+                resultIntent.putExtra("SELECTED_CLIENT_RATE", client.hourlyRate ?: 0.0)
+                resultIntent.putExtra("SELECTED_CLIENT_CURRENCY", client.currencyCode ?: "")
+                resultIntent.putExtra("SELECTED_CLIENT_ID", client.clientId ?: "")
                 setResult(Activity.RESULT_OK, resultIntent)
                 finish()
             }
