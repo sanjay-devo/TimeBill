@@ -255,7 +255,7 @@ class MainActivity : AppCompatActivity() {
 
         binding.homeHero.etHourlyRate.addTextChangedListener { text ->
             val hasText = !text.isNullOrEmpty()
-            binding.homeHero.tilHourlyRate.prefixText = if (hasText) CurrencyManager.symbol(CurrencyManager.defaultCurrencyCode()) else null
+            binding.homeHero.tilHourlyRate.prefixText = if (hasText) CurrencyManager.symbol(selectedClientCurrencyCode ?: PreferenceManager(this@MainActivity).getGlobalSettings().currencyCode) else null
 
             if (isFormatting) return@addTextChangedListener
             val rate = parseRate(text.toString()) ?: 0.0
@@ -271,7 +271,7 @@ class MainActivity : AppCompatActivity() {
                 if (rate != null && rate > 0.0) {
                     isFormatting = true
                     binding.homeHero.etHourlyRate.setText(formatRate(rate))
-                    binding.homeHero.tilHourlyRate.prefixText = getString(R.string.prefix_currency)
+                    binding.homeHero.tilHourlyRate.prefixText = CurrencyManager.symbol(selectedClientCurrencyCode ?: PreferenceManager(this).getGlobalSettings().currencyCode)
                     isFormatting = false
                 } else {
                     isFormatting = true
