@@ -34,6 +34,7 @@ import com.timebill.stopwatch.repository.FirebaseRepository
 import com.timebill.stopwatch.utils.AppUtils
 import com.timebill.stopwatch.utils.PdfUtils
 import com.timebill.stopwatch.utils.PreferenceManager
+import com.timebill.stopwatch.utils.LocaleManager
 import com.timebill.stopwatch.viewmodel.SessionDetailsViewModel
 import com.timebill.stopwatch.viewmodel.ViewModelFactory
 import kotlinx.coroutines.flow.collectLatest
@@ -282,7 +283,7 @@ class SessionDetailsActivity : AppCompatActivity() {
             Toast.makeText(this, "Work Name is required", Toast.LENGTH_SHORT).show()
             return false
         }
-        if (profile == null || profile.fullName.isNullOrEmpty() || profile.email.isNullOrEmpty()) {
+        if (profile == null || profile.fullName.isNullOrEmpty() || profile.email.isNullOrEmpty() || !android.util.Patterns.EMAIL_ADDRESS.matcher(profile.email).matches()) {
             Toast.makeText(this, "Please complete your Business Profile first", Toast.LENGTH_LONG).show()
             return false
         }
@@ -304,78 +305,81 @@ class SessionDetailsActivity : AppCompatActivity() {
     }
 
     private fun processSendInvoice() {
-        showLoadingDialog("Generating invoice and sending email...")
-
-        val session = currentSession ?: return
-        val profile = userProfile ?: UserProfile()
-
-        // Capture UI values and update Firebase
-        val name = binding.etClientName.text.toString().trim()
-        val hasDetails = binding.cbMoreDetails.isChecked
-        val mobile = if (hasDetails) binding.etClientMobileSD.text.toString().trim() else ""
-        val email = if (hasDetails) binding.etClientEmailSD.text.toString().trim() else ""
-        val address = if (hasDetails) binding.etClientAddressSD.text.toString().trim() else ""
-        val workName = binding.etWorkName.text.toString().trim()
-
-        val updates = mutableMapOf<String, Any?>()
-        updates["clientName"] = name
-        updates["clientMobile"] = mobile
-        updates["clientEmail"] = email
-        updates["clientAddress"] = address
-        updates["workName"] = workName
-        updates["hasClientDetails"] = hasDetails
-        
-        val currentTimestamp = System.currentTimeMillis()
-        updates["invoiceTimestamp"] = currentTimestamp
-
-        sessionId?.let { id ->
-            viewModel.updateSessionDetails(id, updates)
-            // Update local snapshot for fresh generation
-            currentSession = session.copy(
-                clientName = name,
-                clientMobile = mobile,
-                clientEmail = email,
-                clientAddress = address,
-                workName = workName,
-                hasClientDetails = hasDetails,
-                invoiceTimestamp = currentTimestamp
-            )
-            if (hasDetails) {
-                autoCreateOrUpdateClient(name, mobile, email, address)
-            }
+        val session = currentSession ?: run {
+            showErrorDialog("Session details are not available. Please reopen this invoice.")
+            return
         }
-
-        val invoiceNum = if (!session.invoiceNumber.isNullOrEmpty()) {
-            session.invoiceNumber!!
-        } else if (!session.receiptNumber.isNullOrEmpty()) {
-            session.receiptNumber!!
-        } else {
-            val newNum = generateInvoiceNumber()
-            sessionId?.let { viewModel.updateSessionStatus(it, session.status ?: "Work Completed", newNum) }
-            newNum
+        val profile = userProfile ?: run {
+            showErrorDialog("Please complete your business profile first.")
+            return
         }
-
-        val updatedSession = currentSession!!.copy(invoiceNumber = invoiceNum)
-
-        val fileName = "Invoice_$invoiceNum.pdf"
-        val pdfFile = File(cacheDir, fileName)
-
-        // Always generate a fresh PDF to ensure latest date/time
-        try {
-            val pdfDocument = PdfUtils.createPdfDocument(updatedSession, profile, PreferenceManager(this).getGlobalSettings())
-            FileOutputStream(pdfFile).use { pdfDocument.writeTo(it) }
-            pdfDocument.close()
-        } catch (e: Exception) {
-            hideLoadingDialog()
-            showErrorDialog("Failed to generate PDF: ${e.message}")
+        val id = sessionId ?: run {
+            showErrorDialog("Session ID is missing. Please reopen this invoice.")
             return
         }
 
-        if (pdfFile.exists()) {
-            viewModel.sendInvoiceEmail(updatedSession, profile, pdfFile)
-        } else {
-            hideLoadingDialog()
-            showErrorDialog("Failed to generate or locate invoice PDF.")
+        showLoadingDialog("Generating invoice and sending email...")
+
+        lifecycleScope.launch {
+            try {
+                val name = binding.etClientName.text.toString().trim()
+                val hasDetails = binding.cbMoreDetails.isChecked
+                val mobile = if (hasDetails) binding.etClientMobileSD.text.toString().trim() else ""
+                val email = if (hasDetails) binding.etClientEmailSD.text.toString().trim() else ""
+                val address = if (hasDetails) binding.etClientAddressSD.text.toString().trim() else ""
+                val workName = binding.etWorkName.text.toString().trim()
+                val timestamp = System.currentTimeMillis()
+                val invoiceNumber = session.invoiceNumber?.takeIf { it.isNotBlank() }
+                    ?: session.receiptNumber?.takeIf { it.isNotBlank() }
+                    ?: generateInvoiceNumber()
+
+                val updates = mapOf<String, Any?>(
+                    "clientName" to name,
+                    "clientMobile" to mobile,
+                    "clientEmail" to email,
+                    "clientAddress" to address,
+                    "workName" to workName,
+                    "hasClientDetails" to hasDetails,
+                    "invoiceTimestamp" to timestamp
+                )
+                viewModel.persistSessionDetails(id, updates)
+                viewModel.persistSessionStatus(id, session.status ?: "Work Completed", invoiceNumber)
+
+                val updatedSession = session.copy(
+                    clientName = name,
+                    clientMobile = mobile,
+                    clientEmail = email,
+                    clientAddress = address,
+                    workName = workName,
+                    hasClientDetails = hasDetails,
+                    invoiceTimestamp = timestamp,
+                    invoiceNumber = invoiceNumber,
+                    receiptNumber = invoiceNumber
+                )
+                currentSession = updatedSession
+
+                if (hasDetails) {
+                    autoCreateOrUpdateClient(name, mobile, email, address)
+                }
+
+                val pdfFile = File(cacheDir, "Invoice_$invoiceNumber.pdf")
+                val settings = PreferenceManager(this@SessionDetailsActivity).getGlobalSettings()
+                val pdfDocument = PdfUtils.createPdfDocument(updatedSession, profile, settings)
+                try {
+                    FileOutputStream(pdfFile).use { pdfDocument.writeTo(it) }
+                } finally {
+                    pdfDocument.close()
+                }
+
+                if (!pdfFile.isFile || pdfFile.length() <= 0L) {
+                    throw IllegalStateException("Invoice PDF could not be generated.")
+                }
+
+                viewModel.sendInvoiceEmail(updatedSession, profile, pdfFile, settings)
+            } catch (error: Exception) {
+                hideLoadingDialog()
+                showErrorDialog(error.message ?: "Unable to prepare the invoice email. Please try again.")
+            }
         }
     }
 
