@@ -7,6 +7,8 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.timebill.stopwatch.databinding.ItemSessionBinding
 import com.timebill.stopwatch.model.Session
+import com.timebill.stopwatch.utils.CurrencyManager
+import com.timebill.stopwatch.utils.LocaleManager
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -31,9 +33,9 @@ class SessionsAdapter(
                 session.id?.let { onClick(it) }
             }
             binding.tvItemClient.text = if (session.clientName.isNullOrEmpty()) "Unnamed Client" else session.clientName
-            binding.tvItemEarnings.text = String.format(Locale.getDefault(), "₹%.2f", session.earnings ?: 0.0)
+            binding.tvItemEarnings.text = CurrencyManager.format(session.earnings ?: 0.0, session.currencyCode ?: "INR")
             binding.tvItemDuration.text = formatDuration(session.durationMillis ?: 0L)
-            binding.tvItemDate.text = SimpleDateFormat("dd MMM yyyy, hh:mm a", Locale.getDefault()).format(Date(session.timestamp ?: 0L))
+            binding.tvItemDate.text = LocaleManager.formatDateTime(session.timestamp ?: 0L)
             
             binding.btnDelete.setOnClickListener {
                 session.id?.let { onDelete(it) }

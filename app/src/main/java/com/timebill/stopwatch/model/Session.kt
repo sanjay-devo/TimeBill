@@ -21,6 +21,8 @@ data class Session(
     val durationMillis: Long? = 0L,
     val hourlyRate: Double? = 0.0,
     val earnings: Double? = 0.0,
+    // Legacy records default to INR; new sessions persist the device/profile currency.
+    val currencyCode: String? = "INR",
     val createdAt: Long? = System.currentTimeMillis(),
     val timestamp: Long? = System.currentTimeMillis()
 )

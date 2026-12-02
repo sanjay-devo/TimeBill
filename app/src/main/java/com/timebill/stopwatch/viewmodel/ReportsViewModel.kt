@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.timebill.stopwatch.model.Session
 import com.timebill.stopwatch.repository.FirebaseRepository
+import com.timebill.stopwatch.utils.CurrencyManager
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -50,8 +51,8 @@ class ReportsViewModel(private val repository: FirebaseRepository) : ViewModel()
 
     private fun calculateReports(sessions: List<Session>): ReportsState {
         var totalMillis = 0L
-        var totalEarnings = 0.0
-        var todayEarnings = 0.0
+        val earningsByCurrency = linkedMapOf<String, Double>()
+        val todayByCurrency = linkedMapOf<String, Double>()
         val totalSessions = sessions.size
 
         val calendar = java.util.Calendar.getInstance()
@@ -60,13 +61,14 @@ class ReportsViewModel(private val repository: FirebaseRepository) : ViewModel()
 
         for (session in sessions) {
             totalMillis += session.durationMillis ?: 0L
-            totalEarnings += session.earnings ?: 0.0
+            val code = session.currencyCode ?: "INR"
+            earningsByCurrency[code] = (earningsByCurrency[code] ?: 0.0) + (session.earnings ?: 0.0)
             
             val sessionTime = session.timestamp ?: 0L
             calendar.timeInMillis = sessionTime
             if (calendar.get(java.util.Calendar.DAY_OF_YEAR) == currentDay &&
                 calendar.get(java.util.Calendar.YEAR) == currentYear) {
-                todayEarnings += session.earnings ?: 0.0
+                todayByCurrency[code] = (todayByCurrency[code] ?: 0.0) + (session.earnings ?: 0.0)
             }
         }
 
@@ -74,9 +76,9 @@ class ReportsViewModel(private val repository: FirebaseRepository) : ViewModel()
         val totalMinutes = (totalMillis / (1000 * 60)) % 60
         
         val totalHoursWorkedStr = String.format(Locale.getDefault(), "%dh %dm", totalHours, totalMinutes)
-        val totalEarningsStr = String.format(Locale.getDefault(), "₹%,.2f", totalEarnings)
+        val totalEarningsStr = earningsByCurrency.entries.joinToString(" · ") { (code, amount) -> CurrencyManager.format(amount, code) }
         val totalSessionsStr = totalSessions.toString()
-        val todayEarningsStr = String.format(Locale.getDefault(), "₹%,.2f", todayEarnings)
+        val todayEarningsStr = todayByCurrency.entries.joinToString(" · ") { (code, amount) -> CurrencyManager.format(amount, code) }.ifEmpty { CurrencyManager.format(0.0, CurrencyManager.defaultCurrencyCode()) }
 
         return ReportsState.Success(
             totalHoursWorkedStr,

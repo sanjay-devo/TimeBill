@@ -6,6 +6,8 @@ import android.graphics.Typeface
 import android.graphics.pdf.PdfDocument
 import com.timebill.stopwatch.model.Session
 import com.timebill.stopwatch.model.UserProfile
+import com.timebill.stopwatch.utils.CurrencyManager
+import com.timebill.stopwatch.utils.LocaleManager
 import java.text.SimpleDateFormat
 import java.util.*
 
@@ -65,8 +67,8 @@ object PdfUtils {
         
         // Date and Time on the same row, both on the right side
         val invoiceTs = if (session.invoiceTimestamp != 0L) session.invoiceTimestamp!! else if (session.receiptTimestamp != 0L) session.receiptTimestamp!! else (session.createdAt ?: session.timestamp ?: 0L)
-        val dateStr = "Date : ${SimpleDateFormat("dd MMM yyyy", Locale.getDefault()).format(Date(invoiceTs))}"
-        val timeStr = "Time : ${SimpleDateFormat("hh:mm a", Locale.getDefault()).format(Date(invoiceTs))}"
+        val dateStr = "Date : ${LocaleManager.formatDate(invoiceTs)}"
+        val timeStr = "Time : ${LocaleManager.formatTime(invoiceTs)}"
         val combinedDateTime = "$dateStr     $timeStr"
         
         canvas.drawText(combinedDateTime, rightX, 105f, normalPaint)
@@ -208,8 +210,8 @@ object PdfUtils {
         val description = if (session.workName.isNullOrEmpty()) "General Work" else session.workName
         canvas.drawText(description, 60f, yPos + 25f, normalPaint)
         canvas.drawText(AppUtils.formatDuration(session.durationMillis ?: 0L), 280f, yPos + 25f, normalPaint)
-        canvas.drawText(String.format(Locale.getDefault(), "₹%.0f/hr", session.hourlyRate ?: 0.0), 400f, yPos + 25f, normalPaint)
-        canvas.drawText(String.format(Locale.getDefault(), "₹%.2f", session.earnings ?: 0.0), 480f, yPos + 25f, normalPaint)
+        canvas.drawText("${CurrencyManager.format(session.hourlyRate ?: 0.0, session.currencyCode ?: "INR")}/hr", 400f, yPos + 25f, normalPaint)
+        canvas.drawText(CurrencyManager.format(session.earnings ?: 0.0, session.currencyCode ?: "INR"), 480f, yPos + 25f, normalPaint)
 
         yPos += 70f
 
@@ -230,12 +232,13 @@ object PdfUtils {
         yPos += 20f
         normalPaint.textSize = 12f
         canvas.drawText("Subtotal", summaryX + 10f, yPos, normalPaint)
-        val subtotal = String.format(Locale.getDefault(), "₹%.2f", session.earnings ?: 0.0)
+        val subtotal = CurrencyManager.format(session.earnings ?: 0.0, session.currencyCode ?: "INR")
         canvas.drawText(subtotal, 545f - 10f - normalPaint.measureText(subtotal), yPos, normalPaint)
         
         yPos += 20f
         canvas.drawText("Tax", summaryX + 10f, yPos, normalPaint)
-        canvas.drawText("₹0.00", 545f - 10f - normalPaint.measureText("₹0.00"), yPos, normalPaint)
+        val taxText = CurrencyManager.format(0.0, session.currencyCode ?: "INR")
+        canvas.drawText(taxText, 545f - 10f - normalPaint.measureText(taxText), yPos, normalPaint)
         
         yPos += 25f
         paint.color = gold
@@ -244,7 +247,7 @@ object PdfUtils {
         titlePaint.textSize = 14f
         titlePaint.color = darkBrown
         canvas.drawText("Total", summaryX + 10f, yPos, titlePaint)
-        val totalStr = String.format(Locale.getDefault(), "₹%.2f", session.earnings ?: 0.0)
+        val totalStr = CurrencyManager.format(session.earnings ?: 0.0, session.currencyCode ?: "INR")
         canvas.drawText(totalStr, 545f - 10f - titlePaint.measureText(totalStr), yPos, titlePaint)
 
         // Footer

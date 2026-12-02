@@ -14,5 +14,8 @@ data class UserProfile(
     val state: String? = "",
     val pinCode: String? = "",
     val gstNumber: String? = "",
+    val defaultCurrencyCode: String? = null,
+    val localeTag: String? = null,
+    val timeZoneId: String? = null,
     val updatedAt: Long? = System.currentTimeMillis()
 )

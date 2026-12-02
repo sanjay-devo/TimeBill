@@ -40,6 +40,7 @@ import com.timebill.stopwatch.model.Client
 import com.timebill.stopwatch.model.Session
 import com.timebill.stopwatch.repository.FirebaseRepository
 import com.timebill.stopwatch.utils.PreferenceManager
+import com.timebill.stopwatch.utils.CurrencyManager
 import com.timebill.stopwatch.utils.AppUtils
 import com.timebill.stopwatch.utils.HapticFeedbackHelper
 import com.timebill.stopwatch.viewmodel.StopwatchViewModel
@@ -115,6 +116,7 @@ class MainActivity : AppCompatActivity() {
         val repository = FirebaseRepository(guestId)
         val factory = ViewModelFactory(repository)
         viewModel = ViewModelProvider(this, factory)[StopwatchViewModel::class.java]
+        viewModel.setCurrencyCode(CurrencyManager.defaultCurrencyCode())
         clientsViewModel = ViewModelProvider(this, factory)[ClientsViewModel::class.java]
     }
 
@@ -128,7 +130,7 @@ class MainActivity : AppCompatActivity() {
                         if (!binding.homeHero.etHourlyRate.isFocused) {
                             isFormatting = true
                             binding.homeHero.etHourlyRate.setText(formatRate(rate))
-                            binding.homeHero.tilHourlyRate.prefixText = getString(R.string.prefix_currency)
+                            binding.homeHero.tilHourlyRate.prefixText = CurrencyManager.symbol(CurrencyManager.defaultCurrencyCode())
                             isFormatting = false
                         }
                     }
@@ -230,7 +232,7 @@ class MainActivity : AppCompatActivity() {
 
         binding.homeHero.etHourlyRate.addTextChangedListener { text ->
             val hasText = !text.isNullOrEmpty()
-            binding.homeHero.tilHourlyRate.prefixText = if (hasText) getString(R.string.prefix_currency) else null
+            binding.homeHero.tilHourlyRate.prefixText = if (hasText) CurrencyManager.symbol(CurrencyManager.defaultCurrencyCode()) else null
 
             if (isFormatting) return@addTextChangedListener
             val rate = parseRate(text.toString()) ?: 0.0
@@ -366,7 +368,7 @@ class MainActivity : AppCompatActivity() {
 
         dialogBinding.tvDialogClient.text = "Client: ${if (session.clientName.isNullOrEmpty()) "Unnamed" else session.clientName}"
         dialogBinding.tvDialogDuration.text = "Duration: $duration"
-        dialogBinding.tvDialogEarnings.text = String.format(Locale.getDefault(), "Earnings: ₹%.2f", session.earnings)
+        dialogBinding.tvDialogEarnings.text = "Earnings: ${CurrencyManager.format(session.earnings ?: 0.0, session.currencyCode ?: "INR")}"
         
         val sdf = SimpleDateFormat("dd MMM yyyy, hh:mm a", Locale.getDefault())
         dialogBinding.tvDialogDateTime.text = "Date: ${sdf.format(Date(session.timestamp ?: System.currentTimeMillis()))}"

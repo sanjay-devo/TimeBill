@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.timebill.stopwatch.model.Session
 import com.timebill.stopwatch.repository.FirebaseRepository
+import com.timebill.stopwatch.utils.CurrencyManager
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -17,7 +18,7 @@ class StopwatchViewModel(private val repository: FirebaseRepository) : ViewModel
     private val _timerText = MutableStateFlow("00:00:00")
     val timerText: StateFlow<String> = _timerText.asStateFlow()
 
-    private val _earningsText = MutableStateFlow("₹0.00")
+    private val _earningsText = MutableStateFlow(CurrencyManager.format(0.0, CurrencyManager.defaultCurrencyCode()))
     val earningsText: StateFlow<String> = _earningsText.asStateFlow()
 
     private val _isRunning = MutableStateFlow(false)
@@ -33,6 +34,7 @@ class StopwatchViewModel(private val repository: FirebaseRepository) : ViewModel
     private var startTime = 0L
     private var accumulatedTime = 0L
     private var hourlyRate = 0.0
+    private var currencyCode = CurrencyManager.defaultCurrencyCode()
     var clientName = ""
 
     init {
@@ -130,6 +132,7 @@ class StopwatchViewModel(private val repository: FirebaseRepository) : ViewModel
             endTime = endTime,
             durationMillis = finalDuration,
             earnings = finalEarnings,
+            currencyCode = currencyCode,
             status = "Work Completed",
             createdAt = System.currentTimeMillis(),
             timestamp = System.currentTimeMillis()
@@ -144,7 +147,7 @@ class StopwatchViewModel(private val repository: FirebaseRepository) : ViewModel
         _isPaused.value = false
         timerJob?.cancel()
         _timerText.value = "00:00:00"
-        _earningsText.value = "₹0.00"
+        _earningsText.value = CurrencyManager.format(0.0, currencyCode)
         accumulatedTime = 0L
     }
 
@@ -161,8 +164,13 @@ class StopwatchViewModel(private val repository: FirebaseRepository) : ViewModel
         return String.format(Locale.getDefault(), "%02d:%02d:%02d", hours, minutes, seconds)
     }
 
+    fun setCurrencyCode(code: String) {
+        currencyCode = runCatching { java.util.Currency.getInstance(code.uppercase(Locale.ROOT)).currencyCode }.getOrDefault(CurrencyManager.defaultCurrencyCode())
+        _earningsText.value = CurrencyManager.format(0.0, currencyCode)
+    }
+
     private fun formatEarnings(millis: Long): String {
         val hours = millis / 3600000.0
-        return String.format(Locale.getDefault(), "₹%.2f", hours * hourlyRate)
+        return CurrencyManager.format(hours * hourlyRate, currencyCode)
     }
 }
