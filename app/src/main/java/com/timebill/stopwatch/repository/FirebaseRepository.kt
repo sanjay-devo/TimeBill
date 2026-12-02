@@ -21,11 +21,11 @@ class FirebaseRepository(private val guestId: String) {
         database.child("globalSettings").setValue(settings).await()
     }
 
-    fun getGlobalSettings(): Flow<GlobalSettings> = callbackFlow {
+    fun getGlobalSettings(): Flow<GlobalSettings?> = callbackFlow {
         val ref = database.child("globalSettings")
         val listener = object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
-                trySend(snapshot.getValue(GlobalSettings::class.java) ?: GlobalSettings())
+                trySend(if (snapshot.exists()) snapshot.getValue(GlobalSettings::class.java) else null)
             }
             override fun onCancelled(error: DatabaseError) {
                 close(error.toException())
