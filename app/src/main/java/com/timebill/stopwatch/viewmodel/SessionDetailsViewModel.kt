@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.timebill.stopwatch.model.Client
 import com.timebill.stopwatch.model.Session
+import com.timebill.stopwatch.model.GlobalSettings
 import com.timebill.stopwatch.model.UserProfile
 import com.timebill.stopwatch.repository.EmailRepository
 import com.timebill.stopwatch.repository.FirebaseRepository
@@ -30,11 +31,11 @@ class SessionDetailsViewModel(
         data class Error(val message: String) : EmailStatus()
     }
 
-    fun sendInvoiceEmail(session: Session, profile: UserProfile, pdfFile: File) {
+    fun sendInvoiceEmail(session: Session, profile: UserProfile, pdfFile: File, settings: GlobalSettings) {
         _emailStatus.value = EmailStatus.Loading
         viewModelScope.launch {
             val result = withContext(Dispatchers.IO) {
-                emailRepository.sendInvoiceEmail(session, profile, pdfFile)
+                emailRepository.sendInvoiceEmail(session, profile, pdfFile, settings)
             }
             result.onSuccess {
                 _emailStatus.value = EmailStatus.Success(it)
@@ -53,6 +54,14 @@ class SessionDetailsViewModel(
     fun getProfile(): Flow<UserProfile?> = repository.getProfile()
 
     fun getClients(): Flow<List<Client>> = repository.getClients()
+
+    suspend fun persistSessionDetails(sessionId: String, updates: Map<String, Any?>) {
+        repository.updateSessionDetails(sessionId, updates)
+    }
+
+    suspend fun persistSessionStatus(sessionId: String, status: String, invoiceNumber: String) {
+        repository.updateSessionStatus(sessionId, status, invoiceNumber)
+    }
 
     fun updateSessionDetails(sessionId: String, updates: Map<String, Any?>) {
         viewModelScope.launch {
