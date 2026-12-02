@@ -36,7 +36,9 @@ class FirebaseRepository(private val guestId: String) {
     }
 
     suspend fun saveSession(session: Session) {
-        val sessionId = database.child("sessions").push().key ?: return
+        val sessionId = session.id?.takeIf { it.isNotBlank() }
+            ?: database.child("sessions").push().key
+            ?: return
         val sessionWithId = session.copy(id = sessionId)
         database.child("sessions").child(sessionId).setValue(sessionWithId).await()
     }
