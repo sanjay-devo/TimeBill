@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.timebill.stopwatch.model.Session
 import com.timebill.stopwatch.repository.FirebaseRepository
 import com.timebill.stopwatch.utils.CurrencyManager
+import com.timebill.stopwatch.utils.TaxCalculator
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -37,6 +38,15 @@ class StopwatchViewModel(private val repository: FirebaseRepository) : ViewModel
     private var hourlyRate = 0.0
     private var currencyCode = CurrencyManager.defaultCurrencyCode()
     var clientName = ""
+    private var clientTaxName = ""
+    private var clientTaxRatePercent = 0.0
+    private var clientTaxInclusive = false
+
+    fun setClientTaxDetails(name: String, ratePercent: Double, inclusive: Boolean) {
+        clientTaxName = name
+        clientTaxRatePercent = ratePercent.coerceIn(0.0, 100.0)
+        clientTaxInclusive = inclusive
+    }
 
     init {
         loadDefaultHourlyRate()
@@ -127,6 +137,7 @@ class StopwatchViewModel(private val repository: FirebaseRepository) : ViewModel
         val endTime = System.currentTimeMillis()
         val startTimeSession = sessionStartTime
         
+        val billing = TaxCalculator.calculate(amount = finalEarnings, taxRatePercent = clientTaxRatePercent, taxInclusive = clientTaxInclusive)
         val session = Session(
             clientName = clientName,
             hourlyRate = hourlyRate,
@@ -135,6 +146,12 @@ class StopwatchViewModel(private val repository: FirebaseRepository) : ViewModel
             durationMillis = finalDuration,
             earnings = finalEarnings,
             currencyCode = currencyCode,
+            taxName = clientTaxName,
+            taxRatePercent = clientTaxRatePercent,
+            taxInclusive = clientTaxInclusive,
+            taxAmount = billing.taxAmount,
+            subtotal = billing.subtotal,
+            totalAmount = billing.total,
             status = "Work Completed",
             createdAt = System.currentTimeMillis(),
             timestamp = System.currentTimeMillis()
