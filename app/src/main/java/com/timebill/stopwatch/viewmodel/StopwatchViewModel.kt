@@ -54,7 +54,7 @@ class StopwatchViewModel(private val repository: FirebaseRepository) : ViewModel
 
         viewModelScope.launch {
             try {
-                repository.saveDefaultHourlyRate(rate)
+                repository.saveDefaultHourlyRate(rate, currencyCode)
             } catch (_: Exception) {
                 // Log error or handle it
             }
