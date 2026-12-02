@@ -68,6 +68,9 @@ class SelectClientActivity : AppCompatActivity() {
                 resultIntent.putExtra("SELECTED_CLIENT_RATE", client.hourlyRate ?: 0.0)
                 resultIntent.putExtra("SELECTED_CLIENT_CURRENCY", client.currencyCode ?: "")
                 resultIntent.putExtra("SELECTED_CLIENT_ID", client.clientId ?: "")
+                resultIntent.putExtra("SELECTED_CLIENT_TAX_NAME", client.taxName ?: "")
+                resultIntent.putExtra("SELECTED_CLIENT_TAX_RATE", client.taxRatePercent ?: 0.0)
+                resultIntent.putExtra("SELECTED_CLIENT_TAX_INCLUSIVE", client.taxInclusive ?: false)
                 setResult(Activity.RESULT_OK, resultIntent)
                 finish()
             }
