@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import java.util.Locale
+import java.util.UUID
 
 class StopwatchViewModel(private val repository: FirebaseRepository) : ViewModel() {
 
@@ -139,6 +140,7 @@ class StopwatchViewModel(private val repository: FirebaseRepository) : ViewModel
         
         val billing = TaxCalculator.calculate(amount = finalEarnings, taxRatePercent = clientTaxRatePercent, taxInclusive = clientTaxInclusive)
         val session = Session(
+            id = UUID.randomUUID().toString(),
             clientName = clientName,
             hourlyRate = hourlyRate,
             startTime = startTimeSession,
