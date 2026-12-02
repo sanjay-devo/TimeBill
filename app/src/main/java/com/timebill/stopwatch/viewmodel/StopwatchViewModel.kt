@@ -32,6 +32,7 @@ class StopwatchViewModel(private val repository: FirebaseRepository) : ViewModel
 
     private var timerJob: Job? = null
     private var startTime = 0L
+    private var sessionStartTime = 0L
     private var accumulatedTime = 0L
     private var hourlyRate = 0.0
     private var currencyCode = CurrencyManager.defaultCurrencyCode()
@@ -81,6 +82,7 @@ class StopwatchViewModel(private val repository: FirebaseRepository) : ViewModel
         
         if (!_isPaused.value) {
             startTime = System.currentTimeMillis()
+            sessionStartTime = startTime
             accumulatedTime = 0L
         } else {
             startTime = System.currentTimeMillis()
@@ -123,7 +125,7 @@ class StopwatchViewModel(private val repository: FirebaseRepository) : ViewModel
         val finalDuration = if (_isPaused.value) accumulatedTime else accumulatedTime + (System.currentTimeMillis() - startTime)
         val finalEarnings = (finalDuration / 3600000.0) * hourlyRate
         val endTime = System.currentTimeMillis()
-        val startTimeSession = endTime - finalDuration
+        val startTimeSession = sessionStartTime
         
         val session = Session(
             clientName = clientName,
@@ -149,12 +151,11 @@ class StopwatchViewModel(private val repository: FirebaseRepository) : ViewModel
         _timerText.value = "00:00:00"
         _earningsText.value = CurrencyManager.format(0.0, currencyCode)
         accumulatedTime = 0L
+        sessionStartTime = 0L
     }
 
-    fun saveSession(session: Session) {
-        viewModelScope.launch {
-            repository.saveSession(session)
-        }
+    suspend fun saveSession(session: Session) {
+        repository.saveSession(session)
     }
 
     private fun formatDuration(millis: Long): String {
