@@ -64,9 +64,24 @@ class MainActivity : AppCompatActivity() {
 
     private val selectClientLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == Activity.RESULT_OK) {
-            val clientName = result.data?.getStringExtra("SELECTED_CLIENT_NAME")
+            val data = result.data
+            val clientName = data?.getStringExtra("SELECTED_CLIENT_NAME")
             if (clientName != null) {
                 binding.homeHero.etClientName.setText(clientName)
+            }
+            val selectedCurrency = data?.getStringExtra("SELECTED_CLIENT_CURRENCY").orEmpty()
+            if (selectedCurrency.isNotBlank()) {
+                viewModel.setCurrencyCode(selectedCurrency)
+                binding.homeHero.tilHourlyRate.prefixText = CurrencyManager.symbol(selectedCurrency)
+            }
+            val selectedRate = data?.getDoubleExtra("SELECTED_CLIENT_RATE", 0.0) ?: 0.0
+            if (selectedRate > 0.0) {
+                isFormatting = true
+                binding.homeHero.etHourlyRate.setText(formatRate(selectedRate))
+                binding.homeHero.tilHourlyRate.prefixText = CurrencyManager.symbol(
+                    selectedCurrency.ifBlank { PreferenceManager(this).getGlobalSettings().currencyCode }
+                )
+                isFormatting = false
             }
         }
     }
