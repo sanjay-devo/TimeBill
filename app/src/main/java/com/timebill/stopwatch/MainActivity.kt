@@ -61,6 +61,7 @@ class MainActivity : AppCompatActivity() {
     private var isFirstRateLoad = true
     private var isFormatting = false
     private var backPressedTime: Long = 0
+    private var selectedClientCurrencyCode: String? = null
 
     private val selectClientLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == Activity.RESULT_OK) {
@@ -70,6 +71,7 @@ class MainActivity : AppCompatActivity() {
                 binding.homeHero.etClientName.setText(clientName)
             }
             val selectedCurrency = data?.getStringExtra("SELECTED_CLIENT_CURRENCY").orEmpty()
+            selectedClientCurrencyCode = selectedCurrency.takeIf { it.isNotBlank() }
             if (selectedCurrency.isNotBlank()) {
                 viewModel.setCurrencyCode(selectedCurrency)
                 binding.homeHero.tilHourlyRate.prefixText = CurrencyManager.symbol(selectedCurrency)
@@ -124,7 +126,7 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         binding.navigationView.setCheckedItem(R.id.nav_home)
-        if (::viewModel.isInitialized) viewModel.setCurrencyCode(PreferenceManager(this).getGlobalSettings().currencyCode)
+        if (::viewModel.isInitialized) viewModel.setCurrencyCode(selectedClientCurrencyCode ?: PreferenceManager(this).getGlobalSettings().currencyCode)
     }
 
     private fun setupViewModel() {
