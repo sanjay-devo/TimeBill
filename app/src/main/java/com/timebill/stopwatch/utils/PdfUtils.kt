@@ -68,8 +68,8 @@ object PdfUtils {
         
         // Date and Time on the same row, both on the right side
         val invoiceTs = if (session.invoiceTimestamp != 0L) session.invoiceTimestamp!! else if (session.receiptTimestamp != 0L) session.receiptTimestamp!! else (session.createdAt ?: session.timestamp ?: 0L)
-        val dateStr = "Date : ${LocaleManager.formatDate(invoiceTs)}"
-        val timeStr = "Time : ${LocaleManager.formatTime(invoiceTs)}"
+        val dateStr = "Date : ${LocaleManager.formatDate(invoiceTs, settings.datePattern, settings.languageTag, settings.timeZoneId)}"
+        val timeStr = "Time : ${LocaleManager.formatTime(invoiceTs, settings.use24HourTime, settings.languageTag, settings.timeZoneId)}"
         val combinedDateTime = "$dateStr     $timeStr"
         
         canvas.drawText(combinedDateTime, rightX, 105f, normalPaint)
@@ -224,7 +224,7 @@ object PdfUtils {
         yPos += 15f
         
         paint.color = Color.WHITE
-        canvas.drawRect(summaryX, yPos, summaryX + summaryWidth, yPos + 80f, paint)
+        canvas.drawRect(summaryX, yPos, summaryX + summaryWidth, yPos + 105f, paint)
         paint.color = Color.LTGRAY
         paint.style = Paint.Style.STROKE
         canvas.drawRect(summaryX, yPos, summaryX + summaryWidth, yPos + 80f, paint)
@@ -233,14 +233,24 @@ object PdfUtils {
         yPos += 20f
         normalPaint.textSize = 12f
         canvas.drawText("Subtotal", summaryX + 10f, yPos, normalPaint)
-        val subtotal = CurrencyManager.format(session.earnings ?: 0.0, session.currencyCode ?: "INR")
+        val currencyCode = session.currencyCode ?: "INR"
+        val subtotalValue = session.subtotal ?: session.earnings ?: 0.0
+        val discountValue = session.discountAmount ?: 0.0
+        val taxValue = session.taxAmount ?: 0.0
+        val totalValue = session.totalAmount ?: (subtotalValue - discountValue + taxValue)
+        val subtotal = CurrencyManager.format(subtotalValue, currencyCode)
         canvas.drawText(subtotal, 545f - 10f - normalPaint.measureText(subtotal), yPos, normalPaint)
-        
+
         yPos += 20f
-        canvas.drawText("Tax", summaryX + 10f, yPos, normalPaint)
-        val taxText = CurrencyManager.format(0.0, session.currencyCode ?: "INR")
+        canvas.drawText("Discount", summaryX + 10f, yPos, normalPaint)
+        val discountText = CurrencyManager.format(discountValue, currencyCode)
+        canvas.drawText(discountText, 545f - 10f - normalPaint.measureText(discountText), yPos, normalPaint)
+
+        yPos += 20f
+        canvas.drawText(session.taxName?.takeIf { it.isNotBlank() } ?: "Tax", summaryX + 10f, yPos, normalPaint)
+        val taxText = CurrencyManager.format(taxValue, currencyCode)
         canvas.drawText(taxText, 545f - 10f - normalPaint.measureText(taxText), yPos, normalPaint)
-        
+
         yPos += 25f
         paint.color = gold
         canvas.drawRect(summaryX + 5f, yPos - 18f, summaryX + summaryWidth - 5f, yPos + 7f, paint)
@@ -248,7 +258,7 @@ object PdfUtils {
         titlePaint.textSize = 14f
         titlePaint.color = darkBrown
         canvas.drawText("Total", summaryX + 10f, yPos, titlePaint)
-        val totalStr = CurrencyManager.format(session.earnings ?: 0.0, session.currencyCode ?: "INR")
+        val totalStr = CurrencyManager.format(totalValue, currencyCode)
         canvas.drawText(totalStr, 545f - 10f - titlePaint.measureText(totalStr), yPos, titlePaint)
 
         // Footer
